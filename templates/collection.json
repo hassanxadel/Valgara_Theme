@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "product-grid": {
+      "type": "valgara-main-collection-product-grid",
+      "settings": {
+        "description": "",
+        "star_size": 20,
+        "title_size": 32,
+        "description_size": 16,
+        "product_title_size": 14,
+        "product_price_size": 14
+      }
+    }
+  },
+  "order": [
+    "product-grid"
+  ]
+}

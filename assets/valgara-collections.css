@@ -1,0 +1,558 @@
+/* Valgara Collections Section Styles - Converted from React FeaturedHoodies/FeaturedSets Components */
+
+.valgara-collections-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  padding-left: var(--mobile-margin, 16px);
+  padding-right: var(--mobile-margin, 16px);
+  background-color: #1a1a1a;
+  min-height: 100vh;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collections-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collections-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    padding-left: var(--desktop-margin, 48px);
+    padding-right: var(--desktop-margin, 48px);
+  }
+}
+
+.valgara-collections-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.valgara-collections-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collections-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.valgara-collection-card-wrapper {
+  width: 100%;
+}
+
+.valgara-collection-card {
+  display: block;
+  cursor: pointer;
+  position: relative;
+  width: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.valgara-collection-card-inner {
+  position: relative;
+  width: 100%;
+  height: 24rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, rgba(26, 42, 26, 0.2) 50%, #0a0a0a 100%);
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 2px solid rgba(184, 134, 11, 0.4);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  transition: all 0.7s ease-out;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-inner {
+    height: 25rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-collection-card-inner {
+    height: 26.25rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-inner {
+    height: 28.125rem;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .valgara-collection-card-inner {
+    height: 30rem;
+  }
+}
+
+.valgara-collection-card:hover .valgara-collection-card-inner {
+  transform: scale(1.03);
+  border-color: rgba(184, 134, 11, 0.6);
+  box-shadow: 0 20px 25px -5px rgba(184, 134, 11, 0.3), 0 10px 10px -5px rgba(184, 134, 11, 0.1);
+}
+
+/* Animated Background Pattern */
+.valgara-collection-card-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.valgara-collection-card-dot {
+  position: absolute;
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: #B8860B;
+  border-radius: 50%;
+  animation: valgara-pulse 2s ease-in-out infinite;
+}
+
+@keyframes valgara-pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+/* Badge */
+.valgara-collection-card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 30;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-badge {
+    top: 1.5rem;
+    left: 1.5rem;
+  }
+}
+
+.valgara-collection-card-badge-text {
+  position: relative;
+  background: linear-gradient(to right, #B8860B, #B87333);
+  color: #0A0A0A;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.5s ease;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-badge-text {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+.valgara-collection-card:hover .valgara-collection-card-badge-text {
+  box-shadow: 0 10px 15px -3px rgba(184, 134, 11, 0.5), 0 4px 6px -2px rgba(184, 134, 11, 0.3);
+}
+
+.valgara-collection-card-badge-glow {
+  position: absolute;
+  inset: 0;
+  background-color: #B8860B;
+  border-radius: 9999px;
+  filter: blur(8px);
+  opacity: 0.3;
+  transition: opacity 0.5s ease;
+}
+
+.valgara-collection-card:hover .valgara-collection-card-badge-glow {
+  opacity: 0.6;
+}
+
+/* Product Images Grid */
+.valgara-collection-card-images {
+  width: 100%;
+  position: relative;
+  padding: 1rem;
+  padding-top: 4rem;
+  height: calc(100% - 7.5rem);
+  min-height: 15.625rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-images {
+    padding: 1.5rem;
+    padding-top: 5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-images {
+    padding: 2rem;
+    padding-top: 5rem;
+  }
+}
+
+.valgara-collection-card-images-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  height: 100%;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-images-grid {
+    gap: 1rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-images-grid {
+    gap: 1.5rem;
+  }
+}
+
+.valgara-collection-card-image-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background-color: rgba(10, 10, 10, 0.2);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(184, 134, 11, 0.2);
+  transition: border-color 0.5s ease;
+}
+
+.valgara-collection-card:hover .valgara-collection-card-image-item {
+  border-color: rgba(184, 134, 11, 0.4);
+}
+
+.valgara-collection-card-image-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease-out;
+}
+
+.valgara-collection-card:hover .valgara-collection-card-image-item:nth-child(1) img {
+  transform: scale(1.1);
+}
+
+.valgara-collection-card:hover .valgara-collection-card-image-item:nth-child(2) img {
+  transform: scale(1.1);
+  transition-delay: 0.1s;
+}
+
+.valgara-collection-card-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.4), transparent, transparent);
+}
+
+/* Hover Overlay */
+.valgara-collection-card-hover-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.2), transparent);
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+}
+
+.valgara-collection-card:hover .valgara-collection-card-hover-overlay {
+  opacity: 1;
+}
+
+.valgara-collection-card-hover-content {
+  text-align: center;
+  transform: translateY(2rem);
+  opacity: 0;
+  transition: all 0.7s ease-out;
+  position: relative;
+  z-index: 21;
+}
+
+.valgara-collection-card:hover .valgara-collection-card-hover-content {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.valgara-collection-card-hover-stars {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.valgara-collection-card-hover-star {
+  color: #B8860B;
+  font-size: 1.5rem;
+  animation: valgara-pulse 2s ease-in-out infinite;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-hover-star {
+    font-size: 1.875rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-hover-star {
+    font-size: 1.875rem;
+  }
+}
+
+.valgara-collection-card-hover-text {
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 1.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-hover-text {
+    font-size: 1.5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-hover-text {
+    font-size: 1.875rem;
+  }
+}
+
+.valgara-collection-card-hover-button {
+  background: linear-gradient(to right, #B8860B, #B87333);
+  color: #0A0A0A;
+  padding: 0.75rem 2rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.5s ease-out;
+  font-size: 0.875rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-hover-button {
+    padding: 1rem 2.5rem;
+    font-size: 1rem;
+  }
+}
+
+.valgara-collection-card-hover-button:hover {
+  box-shadow: 0 10px 15px -3px rgba(184, 134, 11, 0.4), 0 4px 6px -2px rgba(184, 134, 11, 0.2);
+  transform: scale(1.05);
+}
+
+.valgara-collection-card-hover-button:active {
+  transform: scale(0.95);
+}
+
+/* Product Info */
+.valgara-collection-card-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 0.75rem;
+  z-index: 10;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-info {
+    padding: 1rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-info {
+    padding: 1.5rem;
+  }
+}
+
+.valgara-collection-card-info-inner {
+  background: linear-gradient(to right, rgba(10, 10, 10, 0.95), rgba(26, 42, 26, 0.1), rgba(10, 10, 10, 0.95));
+  backdrop-filter: blur(12px);
+  border-radius: 1rem;
+  border: 1px solid rgba(184, 134, 11, 0.3);
+  padding: 0.75rem;
+  transition: border-color 0.5s ease;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-info-inner {
+    padding: 1rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-info-inner {
+    padding: 1.5rem;
+  }
+}
+
+.valgara-collection-card:hover .valgara-collection-card-info-inner {
+  border-color: rgba(184, 134, 11, 0.5);
+}
+
+.valgara-collection-card-info-content {
+  text-align: center;
+}
+
+.valgara-collection-card-title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.valgara-collection-card-title-star {
+  color: #B8860B;
+  font-size: 0.875rem;
+  margin: 0 0.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-title-star {
+    font-size: 1.125rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-title-star {
+    font-size: 1.25rem;
+  }
+}
+
+.valgara-collection-card-title {
+  color: #B8860B;
+  font-weight: 900;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-title {
+    font-size: 1.5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-title {
+    font-size: 2.25rem;
+  }
+}
+
+.valgara-collection-card-subtitle {
+  color: #8B8B8B;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+  margin: 0;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-collection-card-subtitle {
+    font-size: 0.875rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-collection-card-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* Floating Elements */
+.valgara-collection-card-floating-left,
+.valgara-collection-card-floating-right {
+  position: absolute;
+  top: 50%;
+  width: 0.375rem;
+  height: 3rem;
+  background: linear-gradient(to bottom, transparent, #B8860B, transparent);
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+}
+
+.valgara-collection-card-floating-left {
+  left: 0.75rem;
+  transform: translateY(-50%);
+}
+
+.valgara-collection-card-floating-right {
+  right: 0.75rem;
+  transform: translateY(-50%);
+}
+
+.valgara-collection-card:hover .valgara-collection-card-floating-left,
+.valgara-collection-card:hover .valgara-collection-card-floating-right {
+  opacity: 0.6;
+}
+
+/* Glow Effects */
+.valgara-collection-card-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(184, 134, 11, 0), rgba(184, 134, 11, 0.1), rgba(184, 134, 11, 0));
+  border-radius: 1rem;
+  opacity: 0;
+  transition: opacity 0.7s ease-out;
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.valgara-collection-card:hover .valgara-collection-card-glow {
+  opacity: 1;
+}
+
+.valgara-collection-card-glow-outer {
+  position: absolute;
+  inset: -0.5rem;
+  background: linear-gradient(to right, transparent, rgba(184, 134, 11, 0.05), transparent);
+  border-radius: 1.5rem;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+  filter: blur(24px);
+  pointer-events: none;
+}
+
+.valgara-collection-card:hover .valgara-collection-card-glow-outer {
+  opacity: 1;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .valgara-collection-card-inner,
+  .valgara-collection-card-image-item img,
+  .valgara-collection-card-hover-content,
+  .valgara-collection-card-hover-button {
+    transition: none;
+  }
+  
+  .valgara-collection-card:hover .valgara-collection-card-inner {
+    transform: none;
+  }
+  
+  .valgara-collection-card-dot,
+  .valgara-collection-card-hover-star {
+    animation: none;
+  }
+}
+

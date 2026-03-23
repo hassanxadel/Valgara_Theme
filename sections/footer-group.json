@@ -1,0 +1,23 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "footer_menu": "footer",
+        "nav_title": "NAVIGATION",
+        "description": "Crafted for those who lead with instinct and speak through style. Valgara exists to inspire a new era of visionaries.",
+        "tagline": "NOT MADE TO BLEND IN",
+        "copyright_text": "Valgara",
+        "copyright_suffix": "All rights reserved.",
+        "logo_size": 48,
+        "show_logo_text": true,
+        "logo_text_size": 20
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

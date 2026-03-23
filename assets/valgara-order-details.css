@@ -1,0 +1,437 @@
+/* Valgara Order Details Page Styles - Converted from React OrderDetails Component */
+
+.valgara-order-section {
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+  padding-left: var(--mobile-margin, 16px);
+  padding-right: var(--mobile-margin, 16px);
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-section {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-order-section {
+    padding-left: var(--desktop-margin, 48px);
+    padding-right: var(--desktop-margin, 48px);
+  }
+}
+
+.valgara-order-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Back Button */
+.valgara-order-back {
+  margin-bottom: 1rem;
+  padding: 0.5rem 0;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-back {
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 0;
+  }
+}
+
+.valgara-order-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-weight: 500;
+}
+
+.valgara-order-back-button:hover {
+  opacity: 0.8;
+}
+
+.valgara-order-back-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Page Header */
+.valgara-order-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.valgara-order-header-star {
+  margin-bottom: 0.75rem;
+}
+
+.valgara-order-title {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 0.5rem 0;
+}
+
+.valgara-order-subtitle {
+  margin: 0;
+}
+
+/* Main Content */
+.valgara-order-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-order-content {
+    grid-template-columns: 2fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+/* Order Form Section */
+.valgara-order-form-section {
+  min-width: 0;
+}
+
+.valgara-order-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-form {
+    gap: 2rem;
+  }
+}
+
+/* Order Card */
+.valgara-order-card {
+  border: 1px solid;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.valgara-order-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.valgara-order-card-header {
+  padding: 1rem 1.25rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-card-header {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.valgara-order-card-title {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.valgara-order-card-content {
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-card-content {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+/* Form Elements */
+.valgara-order-form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-order-form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.valgara-order-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.valgara-order-label {
+  font-weight: 700;
+  margin: 0;
+}
+
+.valgara-order-input,
+.valgara-order-textarea {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid;
+  border-radius: 0.25rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.valgara-order-input:focus,
+.valgara-order-textarea:focus {
+  outline: none;
+  border-color: #B8860B;
+  box-shadow: 0 0 0 2px rgba(184, 134, 11, 0.2);
+}
+
+.valgara-order-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Method Options */
+.valgara-order-method-option {
+  padding: 0.75rem;
+  border: 1px solid;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.3s ease;
+}
+
+.valgara-order-method-option:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.valgara-order-method-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.valgara-order-method-icon {
+  flex-shrink: 0;
+}
+
+.valgara-order-method-name {
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.valgara-order-method-desc {
+  margin: 0;
+}
+
+.valgara-order-method-price {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* Order Summary Section */
+.valgara-order-summary-section {
+  width: 100%;
+}
+
+.valgara-order-summary-card {
+  border: 1px solid;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  position: sticky;
+  top: 2rem;
+}
+
+.valgara-order-summary-header {
+  padding: 1rem 1.25rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-summary-header {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.valgara-order-summary-title {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0;
+}
+
+.valgara-order-summary-content {
+  padding: 0.75rem 1.25rem 1.25rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-order-summary-content {
+    padding: 1rem 1.5rem 1.5rem;
+  }
+}
+
+/* Product in Summary */
+.valgara-order-summary-product {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(139, 139, 139, 0.3);
+}
+
+.valgara-order-summary-image {
+  width: 64px;
+  height: 64px;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  background-color: #1a1a1a;
+  flex-shrink: 0;
+}
+
+.valgara-order-summary-image img,
+.valgara-order-summary-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.valgara-order-summary-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.valgara-order-summary-product-name {
+  font-weight: 600;
+  margin: 0 0 0.25rem 0;
+}
+
+.valgara-order-summary-product-option {
+  margin: 0.125rem 0;
+}
+
+.valgara-order-summary-product-price {
+  font-weight: 700;
+  margin: 0.25rem 0 0 0;
+}
+
+/* Summary Totals */
+.valgara-order-summary-totals {
+  margin-bottom: 1.5rem;
+}
+
+.valgara-order-summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.valgara-order-summary-label {
+  margin: 0;
+}
+
+.valgara-order-summary-value {
+  margin: 0;
+}
+
+.valgara-order-summary-shipping-note {
+  margin: 0.25rem 0 0.5rem 0.5rem;
+}
+
+.valgara-order-summary-total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(139, 139, 139, 0.3);
+}
+
+.valgara-order-summary-total-label {
+  font-weight: 700;
+  margin: 0;
+}
+
+.valgara-order-summary-total-value {
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Delivery Section */
+.valgara-order-summary-delivery {
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.valgara-order-summary-delivery-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.valgara-order-summary-delivery-title {
+  font-weight: 600;
+  margin: 0;
+}
+
+.valgara-order-summary-delivery-text {
+  margin: 0;
+}
+
+/* Submit Button */
+.valgara-order-submit-button {
+  width: 100%;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.valgara-order-submit-button:hover {
+  transform: scale(1.02);
+  opacity: 0.9;
+}
+
+.valgara-order-submit-button:active {
+  transform: scale(0.98);
+}
+
+/* Security Text */
+.valgara-order-summary-security {
+  text-align: center;
+}
+
+.valgara-order-summary-security-text {
+  margin: 0;
+}
+
+/* Empty State */
+.valgara-order-summary-empty {
+  text-align: center;
+  padding: 2rem;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 1023px) {
+  .valgara-order-summary-card {
+    position: static;
+    margin-top: 2rem;
+  }
+}
+

@@ -1,0 +1,239 @@
+/* Valgara Footer Styles - Converted from React Footer Component */
+
+/* Footer Base */
+.valgara-footer {
+  background-color: #1A1A1A; /* valgara-charcoal */
+  padding: 2rem 0;
+  position: relative;
+  border-top: 1px solid #B8860B; /* valgara-bronze */
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer {
+    padding: 2.5rem 0;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-footer {
+    padding: 3rem 0;
+  }
+}
+
+.valgara-footer-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  position: relative;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-container {
+    padding: 0 2rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-footer-container {
+    padding: 0 1rem;
+  }
+}
+
+/* Footer Grid */
+.valgara-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-footer-grid {
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* Brand Column */
+.valgara-footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-brand {
+    gap: 1.5rem;
+  }
+}
+
+.valgara-footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  cursor: pointer;
+  width: fit-content;
+}
+
+.valgara-footer-logo-img {
+  object-fit: contain;
+}
+
+.valgara-footer-logo-text {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #B8860B; /* valgara-bronze */
+}
+
+.valgara-footer-description {
+  color: #8B8B8B; /* valgara-gray */
+  line-height: 1.75;
+  max-width: 28rem;
+  margin: 0;
+}
+
+.valgara-footer-tagline {
+  display: flex;
+  align-items: center;
+  color: #B8860B; /* valgara-bronze */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.valgara-footer-tagline-star {
+  margin-right: 0.5rem;
+  line-height: 1;
+}
+
+/* Navigation Column */
+.valgara-footer-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-navigation {
+    gap: 1rem;
+  }
+}
+
+.valgara-footer-nav-title {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #B8860B; /* valgara-bronze */
+  margin: 0;
+}
+
+.valgara-footer-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-nav-list {
+    gap: 0.75rem;
+  }
+}
+
+.valgara-footer-nav-link {
+  color: #8B8B8B; /* valgara-gray */
+  text-decoration: none;
+  transition: color 0.2s ease;
+  display: inline-block;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.valgara-footer-nav-link:hover {
+  color: #B8860B; /* valgara-bronze */
+}
+
+/* Bottom Bar */
+.valgara-footer-bottom {
+  border-top: 1px solid rgba(184, 134, 11, 0.2);
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-bottom {
+    padding-top: 2rem;
+    flex-direction: row;
+    gap: 0;
+  }
+}
+
+.valgara-footer-copyright {
+  color: #8B8B8B; /* valgara-gray */
+  margin: 0;
+}
+
+.valgara-footer-social {
+  display: flex;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-social {
+    gap: 1.5rem;
+  }
+}
+
+.valgara-footer-social-link {
+  color: #8B8B8B; /* valgara-gray */
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.valgara-footer-social-link:hover {
+  color: #B8860B; /* valgara-bronze */
+}
+
+/* Decorative Star Watermark */
+.valgara-footer-watermark {
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.5rem;
+  color: rgba(184, 134, 11, 0.1); /* valgara-bronze/10 */
+  pointer-events: none;
+  line-height: 1;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-footer-watermark {
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .valgara-footer-nav-link,
+  .valgara-footer-social-link {
+    transition: none;
+  }
+}
+

@@ -1,0 +1,50 @@
+{
+  "sections": {
+    "main": {
+      "type": "valgara-main-list-collections",
+      "blocks": {
+        "collection_1": {
+          "type": "collection",
+          "settings": {
+            "subtitle": "SIGNATURE COLLECTION",
+            "show_badge": true,
+            "badge_text": "JUST DROPPED"
+          }
+        },
+        "collection_2": {
+          "type": "collection",
+          "settings": {
+            "subtitle": "SIGNATURE COLLECTION",
+            "show_badge": true,
+            "badge_text": "JUST DROPPED"
+          }
+        },
+        "collection_3": {
+          "type": "collection",
+          "settings": {
+            "subtitle": "SIGNATURE COLLECTION",
+            "show_badge": true,
+            "badge_text": "JUST DROPPED"
+          }
+        },
+        "collection_4": {
+          "type": "collection",
+          "settings": {
+            "subtitle": "SIGNATURE COLLECTION",
+            "show_badge": true,
+            "badge_text": "JUST DROPPED"
+          }
+        }
+      },
+      "block_order": [
+        "collection_1",
+        "collection_2",
+        "collection_3",
+        "collection_4"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

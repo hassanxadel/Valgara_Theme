@@ -1,0 +1,319 @@
+{% comment %}
+  Valgara Get In Touch Section - Converted from React ContactSection Component
+  Features:
+  - Contact form (Name, Email, Message)
+  - Business hours
+  - Follow us links
+  - Email contact
+  - Responsive design
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'valgara-get-in-touch.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<section 
+  id="contact" 
+  class="valgara-get-in-touch-section"
+>
+  <div class="valgara-get-in-touch-container">
+    <div class="valgara-get-in-touch-inner">
+      <!-- Section Header -->
+      <div class="valgara-get-in-touch-header">
+        <div class="valgara-get-in-touch-star" style="font-size: {{ section.settings.star_size | default: 32 }}px;">✦</div>
+        <h2 class="valgara-get-in-touch-title" style="font-size: {{ section.settings.title_size | default: 32 }}px;">
+          {{ section.settings.title | default: 'GET IN TOUCH' }}
+        </h2>
+        <p class="valgara-get-in-touch-description" style="font-size: {{ section.settings.description_size | default: 16 }}px;">
+          {{ section.settings.description | default: 'Join the movement. Share your vision. Be extraordinary.' }}
+        </p>
+      </div>
+
+      <div class="valgara-get-in-touch-grid">
+        <!-- Contact Form -->
+        <div class="valgara-contact-form-wrapper">
+          <div class="valgara-contact-form-inner">
+            {%- form 'contact', id: 'ValgaraContactForm', class: 'valgara-contact-form' -%}
+              {%- if form.posted_successfully? -%}
+                <div class="valgara-form-success">
+                  <p>Thank you! Your message has been sent.</p>
+                </div>
+              {%- elsif form.errors -%}
+                <div class="valgara-form-error">
+                  <p>Please correct the errors below:</p>
+                  <ul>
+                    {%- for field in form.errors -%}
+                      <li>{{ form.errors[field] }}</li>
+                    {%- endfor -%}
+                  </ul>
+                </div>
+              {%- endif -%}
+
+              <div class="valgara-form-fields">
+                <div class="valgara-form-field">
+                  <input
+                    type="text"
+                    name="contact[name]"
+                    id="ContactForm-name"
+                    placeholder="Name"
+                    class="valgara-form-input"
+                    required
+                    style="font-size: {{ section.settings.input_text_size | default: 16 }}px;"
+                  >
+                </div>
+                <div class="valgara-form-field">
+                  <input
+                    type="email"
+                    name="contact[email]"
+                    id="ContactForm-email"
+                    placeholder="Email"
+                    class="valgara-form-input"
+                    required
+                    style="font-size: {{ section.settings.input_text_size | default: 16 }}px;"
+                  >
+                </div>
+                <div class="valgara-form-field">
+                  <textarea
+                    name="contact[body]"
+                    id="ContactForm-body"
+                    placeholder="Message"
+                    rows="4"
+                    class="valgara-form-textarea"
+                    required
+                    style="font-size: {{ section.settings.input_text_size | default: 16 }}px;"
+                  ></textarea>
+                </div>
+                <button
+                  type="submit"
+                  class="valgara-form-submit"
+                  style="font-size: {{ section.settings.button_text_size | default: 16 }}px;"
+                >
+                  {{ section.settings.button_text | default: 'SEND MESSAGE' }}
+                </button>
+              </div>
+            {%- endform -%}
+          </div>
+        </div>
+
+        <!-- Contact Info -->
+        <div class="valgara-contact-info">
+          <!-- Business Hours and Follow Us -->
+          <div class="valgara-contact-info-grid">
+            <div class="valgara-contact-info-item">
+              <h3 class="valgara-contact-info-title" style="font-size: {{ section.settings.info_title_size | default: 20 }}px;">
+                {{ section.settings.business_hours_title | default: 'BUSINESS HOURS' }}
+              </h3>
+              <div class="valgara-contact-info-content" style="font-size: {{ section.settings.info_text_size | default: 14 }}px;">
+                <p>{{ section.settings.business_hours_1 | default: 'Sunday - Thursday: 6:00 PM - 1:00 AM' }}</p>
+                <p>{{ section.settings.business_hours_2 | default: 'Friday - Saturday: 9:00 AM - 1:00 AM' }}</p>
+              </div>
+            </div>
+
+            <div class="valgara-contact-info-item">
+              <h3 class="valgara-contact-info-title" style="font-size: {{ section.settings.info_title_size | default: 20 }}px;">
+                {{ section.settings.follow_us_title | default: 'FOLLOW US' }}
+              </h3>
+              <div class="valgara-contact-info-links">
+                {%- if section.settings.instagram_url != blank -%}
+                  <a href="{{ section.settings.instagram_url }}" class="valgara-contact-link" style="font-size: {{ section.settings.info_text_size | default: 14 }}px;" target="_blank" rel="noopener">
+                    Instagram
+                  </a>
+                {%- endif -%}
+                {%- if section.settings.tiktok_url != blank -%}
+                  <a href="{{ section.settings.tiktok_url }}" class="valgara-contact-link" style="font-size: {{ section.settings.info_text_size | default: 14 }}px;" target="_blank" rel="noopener">
+                    TikTok
+                  </a>
+                {%- endif -%}
+              </div>
+              <!-- Decorative Element -->
+              <div class="valgara-contact-decorative">
+                <div class="valgara-decorative-star" style="font-size: {{ section.settings.decorative_star_size | default: 32 }}px;">✦</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="valgara-contact-info-item valgara-contact-email">
+            <h3 class="valgara-contact-info-title valgara-contact-email-title" style="font-size: {{ section.settings.info_title_size | default: 20 }}px;">
+              <svg class="valgara-email-icon" width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+              </svg>
+              {{ section.settings.email_title | default: 'EMAIL' }}
+            </h3>
+            <p class="valgara-contact-email-text" style="font-size: {{ section.settings.info_text_size | default: 14 }}px;">
+              <a href="mailto:{{ section.settings.email_address | default: 'valgara-eg@gmail.com' }}" class="valgara-email-link">
+                {{ section.settings.email_address | default: 'valgara-eg@gmail.com' }}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Get In Touch",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "GET IN TOUCH"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Join the movement. Share your vision. Be extraordinary."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "SEND MESSAGE"
+    },
+    {
+      "type": "header",
+      "content": "Contact Information"
+    },
+    {
+      "type": "text",
+      "id": "business_hours_title",
+      "label": "Business Hours Title",
+      "default": "BUSINESS HOURS"
+    },
+    {
+      "type": "text",
+      "id": "business_hours_1",
+      "label": "Business Hours Line 1",
+      "default": "Sunday - Thursday: 6:00 PM - 1:00 AM"
+    },
+    {
+      "type": "text",
+      "id": "business_hours_2",
+      "label": "Business Hours Line 2",
+      "default": "Friday - Saturday: 9:00 AM - 1:00 AM"
+    },
+    {
+      "type": "text",
+      "id": "follow_us_title",
+      "label": "Follow Us Title",
+      "default": "FOLLOW US"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "text",
+      "id": "email_title",
+      "label": "Email Title",
+      "default": "EMAIL"
+    },
+    {
+      "type": "text",
+      "id": "email_address",
+      "label": "Email Address",
+      "default": "valgara-eg@gmail.com"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes"
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Star decoration size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "input_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Form input text size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Button text size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "info_title_size",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Info section title size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "info_text_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Info text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "decorative_star_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Decorative star size",
+      "default": 32
+    }
+  ],
+  "presets": [
+    {
+      "name": "Get In Touch"
+    }
+  ]
+}
+{% endschema %}
+

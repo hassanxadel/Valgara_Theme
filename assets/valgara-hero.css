@@ -1,0 +1,427 @@
+/* Valgara Hero Section Styles - Converted from React HeroSection Component */
+
+/* Keyframe Animations */
+@keyframes valgara-twinkle {
+  0% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+}
+
+@keyframes valgara-shooting-star {
+  0% {
+    transform: translate3d(-20vh, -20vh, 0) rotate(-30deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.5;
+  }
+  60% {
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(120vh, 200vh, 0) rotate(-30deg);
+    opacity: 0;
+  }
+}
+
+/* Hero Section Base Styles */
+.valgara-hero-section {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  
+  /* Fallback solid background color */
+  background-color: #0f0f0f;
+  
+  /* Primary gradient background (fallback if image fails) */
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a2a1a 50%, #171717 100%);
+  
+  /* Image positioning and sizing - background-image set inline in liquid */
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Responsive background attachment for mobile devices */
+@media (max-width: 768px) {
+  .valgara-hero-section {
+    background-attachment: scroll;
+  }
+}
+
+/* Stars Container */
+.valgara-stars-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Twinkling Stars */
+.valgara-star {
+  position: absolute;
+  color: #FFFFFF;
+  will-change: opacity, transform;
+}
+
+.valgara-star-twinkle {
+  animation: valgara-twinkle 2s ease-in-out infinite;
+}
+
+/* Shooting Stars */
+.valgara-shooting-star {
+  position: absolute;
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+  animation-fill-mode: forwards;
+  pointer-events: none;
+}
+
+.valgara-shooting-star::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.7);
+}
+
+.valgara-shooting-star-animate {
+  animation: valgara-shooting-star 5s ease-out infinite;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .valgara-star-twinkle,
+  .valgara-shooting-star-animate {
+    animation: none !important;
+  }
+}
+
+/* Hero Content */
+.valgara-hero-content {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-content {
+    padding: 4rem 2rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-hero-content {
+    padding: 3rem 1rem;
+  }
+}
+
+.valgara-hero-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-inner {
+    gap: 1rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-hero-inner {
+    gap: 1.25rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-hero-inner {
+    gap: 1.5rem;
+  }
+}
+
+/* Logo Section */
+.valgara-hero-logo-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-logo-section {
+    gap: 0.75rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-hero-logo-section {
+    gap: 1rem;
+  }
+}
+
+.valgara-hero-logo-wrapper {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+.valgara-hero-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Hero Title */
+.valgara-hero-title {
+  font-size: 2.25rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: #B8860B; /* valgara-bronze */
+  line-height: 1.25;
+  margin: 0;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-title {
+    font-size: 1.875rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-hero-title {
+    font-size: 2.25rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-hero-title {
+    font-size: 3rem;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .valgara-hero-title {
+    font-size: 3.75rem;
+  }
+}
+
+/* Stars Decoration */
+.valgara-hero-stars-decoration {
+  display: flex;
+  justify-content: center;
+}
+
+.valgara-hero-stars-img {
+  width: 7rem;
+  height: auto;
+  opacity: 0.8;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-stars-img {
+    width: 6rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-hero-stars-img {
+    width: 8rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-hero-stars-img {
+    width: 10rem;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .valgara-hero-stars-img {
+    width: 12rem;
+  }
+}
+
+/* Tagline Section */
+.valgara-hero-tagline-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-tagline-section {
+    gap: 1rem;
+    padding: 0 1.5rem;
+  }
+}
+
+.valgara-hero-tagline {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #FFFFFF; /* valgara-white */
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-tagline {
+    font-size: 1.25rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-hero-tagline {
+    font-size: 1.5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-hero-tagline {
+    font-size: 1.875rem;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .valgara-hero-tagline {
+    font-size: 2.25rem;
+  }
+}
+
+.valgara-hero-description {
+  font-size: 1.125rem;
+  color: #8B8B8B; /* valgara-gray */
+  max-width: 24rem;
+  margin: 0 auto;
+  line-height: 1.75;
+  padding: 0 0.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-description {
+    font-size: 1rem;
+    max-width: 32rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-hero-description {
+    font-size: 1.125rem;
+    max-width: 42rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-hero-description {
+    font-size: 1.25rem;
+    max-width: 48rem;
+  }
+}
+
+/* CTA Button */
+.valgara-hero-cta {
+  padding-top: 0.75rem;
+  padding-bottom: 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-cta {
+    padding-top: 1rem;
+    padding-bottom: 1.5rem;
+  }
+}
+
+.valgara-hero-button {
+  display: inline-block;
+  background-color: #B8860B; /* valgara-bronze */
+  color: #0A0A0A; /* valgara-black */
+  font-weight: 700;
+  padding: 1.25rem 2.5rem;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.375rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-hero-button {
+    padding: 1rem 2rem;
+    font-size: 1.125rem;
+  }
+}
+
+.valgara-hero-button:hover {
+  background-color: #B87333; /* valgara-copper */
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(184, 134, 11, 0.25);
+}
+
+.valgara-hero-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s ease;
+}
+
+.valgara-hero-button:hover::before {
+  left: 100%;
+}
+
+.valgara-hero-button:focus-visible {
+  outline: 2px solid #B8860B;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced motion support for button */
+@media (prefers-reduced-motion: reduce) {
+  .valgara-hero-button {
+    transition: none;
+  }
+  
+  .valgara-hero-button:hover {
+    transform: none;
+  }
+  
+  .valgara-hero-button::before {
+    display: none;
+  }
+}
+

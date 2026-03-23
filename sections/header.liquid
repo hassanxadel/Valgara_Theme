@@ -1,0 +1,743 @@
+{% comment %}
+  Valgara Header Section - Converted from React Navigation Component
+  Features:
+  - Fixed header with Valgara branding
+  - Slide-in menu drawer
+  - Cart icon
+  - Responsive design matching React component
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'valgara-header.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<style>
+  /* Valgara Header Styles */
+  .valgara-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    background-color: #0A0A0A; /* valgara-black */
+  }
+
+  .valgara-header__container {
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-header__container {
+      padding: 0 2rem;
+    }
+  }
+
+  @media screen and (min-width: 1024px) {
+    .valgara-header__container {
+      padding: 0 1rem;
+    }
+  }
+
+  .valgara-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: {{ section.settings.header_height_mobile | default: 56 }}px;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-header__inner {
+      height: {{ section.settings.header_height_desktop | default: 64 }}px;
+    }
+  }
+  
+  /* Update body padding to match header height */
+  body {
+    padding-top: {{ section.settings.header_height_mobile | default: 56 }}px;
+  }
+
+  @media screen and (min-width: 640px) {
+    body {
+      padding-top: {{ section.settings.header_height_desktop | default: 64 }}px;
+    }
+  }
+
+  .valgara-header__logo {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .valgara-header__logo img {
+    object-fit: contain;
+  }
+
+  .valgara-header__logo-text {
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #B8860B; /* valgara-bronze */
+  }
+
+  .valgara-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-header__actions {
+      gap: 1rem;
+    }
+  }
+
+  .valgara-header__icon-btn {
+    background: transparent;
+    border: none;
+    color: #FFFFFF; /* valgara-white */
+    font-size: 1.125rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-header__icon-btn {
+      font-size: 1.25rem;
+    }
+  }
+
+  .valgara-header__icon-btn:hover {
+    color: #B8860B; /* valgara-bronze */
+  }
+
+  .valgara-header__menu-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-header__menu-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  /* Menu Overlay */
+  .valgara-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    pointer-events: none;
+  }
+
+  .valgara-menu-overlay.is-open {
+    transform: translateX(0);
+    pointer-events: auto;
+  }
+
+  .valgara-menu-overlay__backdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .valgara-menu-overlay__drawer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 18rem; /* w-72 */
+    background: linear-gradient(to bottom right, #0A0A0A, #0F2A1A, #1A1A1A);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    z-index: 2;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu-overlay__drawer {
+      width: 20rem; /* w-80 */
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu-overlay__drawer {
+      width: 24rem; /* w-96 */
+    }
+  }
+
+  .valgara-menu__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.3);
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__header {
+      padding: 1.5rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__header {
+      padding: 2rem;
+    }
+  }
+
+  .valgara-menu__title {
+    color: #FFFFFF;
+    font-size: 1.125rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__title {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__title {
+      font-size: 1.5rem;
+    }
+  }
+
+  .valgara-menu__close-btn {
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    padding: 0.25rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+  }
+
+  .valgara-menu__close-btn:hover {
+    color: #B8860B;
+  }
+
+  .valgara-menu__content {
+    padding: 1.25rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__content {
+      padding: 1.5rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__content {
+      padding: 2rem;
+    }
+  }
+
+  .valgara-menu__items {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__items {
+      gap: 0.5rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__items {
+      gap: 1rem;
+    }
+  }
+
+  .valgara-menu__item {
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.2);
+    color: #FFFFFF;
+    text-align: left;
+    font-weight: 500;
+    padding: 0.625rem 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    font-size: 1rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__item {
+      padding: 0.75rem 0;
+      font-size: 1.125rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__item {
+      padding: 1rem 0;
+      font-size: 1.25rem;
+    }
+  }
+
+  .valgara-menu__item:hover {
+    color: #B8860B;
+    border-bottom-color: rgba(184, 134, 11, 0.4);
+  }
+
+  .valgara-menu__item::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #FACC15;
+    transition: width 0.3s ease;
+  }
+
+  .valgara-menu__item:hover::after {
+    width: 100%;
+  }
+
+  .valgara-menu__decoration {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(184, 134, 11, 0.3);
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__decoration {
+      margin-top: 2rem;
+      padding-top: 2rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__decoration {
+      margin-top: 3rem;
+      padding-top: 3rem;
+    }
+  }
+
+  .valgara-menu__stars {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__stars {
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__stars {
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+  }
+
+  .valgara-menu__star {
+    color: #B8860B;
+    font-size: 1.125rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__star {
+      font-size: 1.25rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__star {
+      font-size: 1.5rem;
+    }
+  }
+
+  .valgara-menu__star:nth-child(2) {
+    animation-delay: 0.5s;
+  }
+
+  .valgara-menu__star:nth-child(3) {
+    animation-delay: 1s;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .valgara-menu__tagline {
+    display: none;
+    text-align: center;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__tagline {
+      display: block;
+    }
+  }
+
+  .valgara-menu__tagline-text {
+    color: #8B8B8B;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__tagline-text {
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+    }
+  }
+
+  .valgara-menu__divider {
+    width: 4rem;
+    height: 2px;
+    background-color: #B8860B;
+    margin: 0 auto;
+  }
+
+  @media screen and (min-width: 640px) {
+    .valgara-menu__divider {
+      width: 5rem;
+    }
+  }
+
+  @media screen and (min-width: 768px) {
+    .valgara-menu__divider {
+      width: 6rem;
+    }
+  }
+
+  /* Prevent body scroll when menu is open */
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  /* Cart icon styles */
+  .valgara-header__cart-link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .valgara-header__cart-count {
+    position: absolute;
+    top: -0.5rem;
+    right: -0.5rem;
+    background-color: #B8860B;
+    color: #0A0A0A;
+    border-radius: 50%;
+    width: 1.25rem;
+    height: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+</style>
+
+<nav class="valgara-header">
+  <div class="valgara-header__container">
+    <div class="valgara-header__inner">
+      <!-- Logo -->
+      <a href="{{ routes.root_url }}" class="valgara-header__logo">
+            {%- if settings.logo != blank -%}
+                {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
+                {%- assign logo_size = section.settings.logo_size | default: 32 -%}
+                {%- assign logo_image = settings.logo | image_url: width: logo_size -%}
+                <img src="{{ logo_image }}" alt="{{ logo_alt }}" class="valgara-header__logo-img" style="width: {{ logo_size }}px; height: {{ logo_size }}px;">
+        {%- else -%}
+          <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="valgara-header__logo-img" style="width: {{ section.settings.logo_size | default: 32 }}px; height: {{ section.settings.logo_size | default: 32 }}px;">
+        {%- endif -%}
+        {%- if section.settings.show_logo_text -%}
+          <span class="valgara-header__logo-text" style="font-size: {{ section.settings.logo_text_size }}px;">
+            VALGARA
+          </span>
+        {%- endif -%}
+      </a>
+
+      <!-- Actions: Cart and Menu -->
+      <div class="valgara-header__actions">
+        <!-- Cart Icon -->
+        <a href="{{ routes.cart_url }}" class="valgara-header__cart-link valgara-header__icon-btn" id="cart-icon-bubble">
+          <span>✦</span>
+          {%- if cart != empty -%}
+            <span class="valgara-header__cart-count">
+              {%- if cart.item_count < 100 -%}
+                {{ cart.item_count }}
+              {%- else -%}
+                99+
+      {%- endif -%}
+            </span>
+            {%- endif -%}
+          </a>
+
+        <!-- Menu Toggle Button -->
+        <button 
+          type="button" 
+          class="valgara-header__icon-btn valgara-header__menu-toggle" 
+          aria-label="Toggle menu"
+          aria-expanded="false"
+        >
+          <svg class="valgara-header__menu-icon valgara-header__menu-icon--open" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg class="valgara-header__menu-icon valgara-header__menu-icon--close" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="display: none;">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+              </div>
+              </div>
+
+  <!-- Navigation Overlay -->
+  <div class="valgara-menu-overlay" id="valgara-menu-overlay">
+    <!-- Background overlay -->
+    <div class="valgara-menu-overlay__backdrop" id="valgara-menu-backdrop"></div>
+    
+    <!-- Slide-in menu -->
+    <div class="valgara-menu-overlay__drawer">
+      <!-- Menu header -->
+      <div class="valgara-menu__header">
+        <div class="valgara-menu__title">Menu</div>
+        <button 
+          type="button" 
+          class="valgara-menu__close-btn" 
+          aria-label="Close menu"
+          id="valgara-menu-close"
+        >
+          <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Menu items -->
+      <div class="valgara-menu__content">
+        <div class="valgara-menu__items">
+          {%- assign nav_links = section.settings.menu.links | default: linklists.main-menu.links -%}
+          {%- if nav_links != blank -%}
+            {%- for link in nav_links -%}
+              <a 
+                href="{{ link.url }}" 
+                class="valgara-menu__item"
+                style="font-size: {{ section.settings.menu_text_size | default: 16 }}px;"
+                {% if link.active %}aria-current="page"{% endif %}
+              >
+                {{ link.title | escape }}
+              </a>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Default menu items if no menu is set -->
+            <a href="{{ routes.root_url }}" class="valgara-menu__item" style="font-size: {{ section.settings.menu_text_size | default: 16 }}px;">Home</a>
+            <a href="{{ routes.collections_url }}" class="valgara-menu__item" style="font-size: {{ section.settings.menu_text_size | default: 16 }}px;">Shop</a>
+            <a href="{{ pages['about'].url | default: routes.root_url }}" class="valgara-menu__item" style="font-size: {{ section.settings.menu_text_size | default: 16 }}px;">About</a>
+            <a href="{{ pages['contact'].url | default: routes.root_url }}#contact" class="valgara-menu__item" style="font-size: {{ section.settings.menu_text_size | default: 16 }}px;">Contact</a>
+      {%- endif -%}
+
+          <!-- Enhanced decoration -->
+          <div class="valgara-menu__decoration">
+            <div class="valgara-menu__stars">
+              <span class="valgara-menu__star">✦</span>
+              <span class="valgara-menu__star">✦</span>
+              <span class="valgara-menu__star">✦</span>
+            </div>
+            
+            <!-- Additional content for larger screens -->
+            <div class="valgara-menu__tagline">
+              <p class="valgara-menu__tagline-text">NOT MADE TO BLEND IN</p>
+              <div class="valgara-menu__divider"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script>
+  (function() {
+    const menuToggle = document.querySelector('.valgara-header__menu-toggle');
+    const menuOverlay = document.getElementById('valgara-menu-overlay');
+    const menuBackdrop = document.getElementById('valgara-menu-backdrop');
+    const menuClose = document.getElementById('valgara-menu-close');
+    const menuIconOpen = document.querySelector('.valgara-header__menu-icon--open');
+    const menuIconClose = document.querySelector('.valgara-header__menu-icon--close');
+    const body = document.body;
+
+    function openMenu() {
+      menuOverlay.classList.add('is-open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+      body.classList.add('menu-open');
+      menuIconOpen.style.display = 'none';
+      menuIconClose.style.display = 'block';
+    }
+
+    function closeMenu() {
+      menuOverlay.classList.remove('is-open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      body.classList.remove('menu-open');
+      menuIconOpen.style.display = 'block';
+      menuIconClose.style.display = 'none';
+    }
+
+    if (menuToggle) {
+      menuToggle.addEventListener('click', function() {
+        if (menuOverlay.classList.contains('is-open')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+    }
+
+    if (menuBackdrop) {
+      menuBackdrop.addEventListener('click', closeMenu);
+    }
+
+    if (menuClose) {
+      menuClose.addEventListener('click', closeMenu);
+    }
+
+    // Close menu when clicking on menu items (for smooth navigation)
+    const menuItems = document.querySelectorAll('.valgara-menu__item');
+    menuItems.forEach(function(item) {
+      item.addEventListener('click', function() {
+        // Small delay to allow navigation
+        setTimeout(closeMenu, 100);
+      });
+    });
+
+    // Handle smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href.length > 1) {
+          const target = document.querySelector(href);
+          if (target) {
+            e.preventDefault();
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+            closeMenu();
+          }
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Valgara Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Select a menu for the header navigation"
+    },
+    {
+      "type": "header",
+      "content": "Logo Settings"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo image",
+      "info": "Upload a custom logo. If not set, will use theme logo from settings."
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "min": 16,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Logo image size",
+      "default": 32,
+      "info": "Size of the logo image in pixels"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo_text",
+      "label": "Show logo text",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "logo_text_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Logo text size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes"
+    },
+    {
+      "type": "range",
+      "id": "menu_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Menu text size",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Header Height Settings"
+    },
+    {
+      "type": "range",
+      "id": "header_height_mobile",
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Header height (mobile)",
+      "default": 56,
+      "info": "Height of the header on mobile devices"
+    },
+    {
+      "type": "range",
+      "id": "header_height_desktop",
+      "min": 40,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Header height (desktop)",
+      "default": 64,
+      "info": "Height of the header on desktop devices"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,1163 @@
+{% comment %}
+  Valgara Cart Section - Converted from React Cart Page
+  Features:
+  - Dark green gradient background
+  - Cart items display with product images
+  - Quantity controls (plus/minus)
+  - Remove item functionality
+  - Order summary sidebar
+  - Yellow/gold accents matching React design
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'valgara-cart.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'valgara-cart.css' | asset_url }}"></noscript>
+
+{%- unless settings.cart_type == 'drawer' -%}
+  <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+{%- endunless -%}
+
+<section class="valgara-cart-section" style="background: linear-gradient(135deg, {{ section.settings.background_color_start | default: '#0A0A0A' }} 0%, {{ section.settings.background_color_mid | default: '#0F2A1A' }} 50%, {{ section.settings.background_color_end | default: '#1A1A1A' }} 100%); min-height: 100vh; --mobile-margin: {{ section.settings.side_margin_mobile | default: 16 }}px; --desktop-margin: {{ section.settings.side_margin_desktop | default: 48 }}px;">
+  <div class="valgara-cart-container">
+    <!-- Back Button -->
+    <div class="valgara-cart-back">
+      <a href="{{ routes.collections_url }}" class="valgara-cart-back-button" style="font-size: {{ section.settings.back_button_size | default: 14 }}px; color: {{ section.settings.back_button_color | default: '#FFFFFF' }};">
+        <svg class="valgara-cart-back-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back
+      </a>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <!-- Cart Header -->
+      <div class="valgara-cart-header">
+        <div class="valgara-cart-header-star" style="font-size: {{ section.settings.star_size | default: 32 }}px; color: {{ section.settings.star_color | default: '#B8860B' }};">✦</div>
+        <h1 class="valgara-cart-title" style="font-size: {{ section.settings.title_size | default: 32 }}px; color: {{ section.settings.title_color | default: '#FFFFFF' }};">
+          YOUR CART
+        </h1>
+        <p class="valgara-cart-subtitle" style="font-size: {{ section.settings.subtitle_size | default: 14 }}px; color: {{ section.settings.subtitle_color | default: '#8B8B8B' }};">
+          {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %} in your cart
+        </p>
+      </div>
+
+      <!-- Cart Content -->
+      <div class="valgara-cart-content">
+        <!-- Cart Items -->
+        <div class="valgara-cart-items-section">
+          <form action="{{ routes.cart_url }}" method="post" id="cart" class="valgara-cart-form">
+            <cart-items class="valgara-cart-items" id="main-cart-items" data-id="{{ section.id }}">
+              <div class="js-contents">
+                {%- for item in cart.items -%}
+                  <div class="valgara-cart-item-card" id="CartItem-{{ item.index | plus: 1 }}" style="background-color: {{ section.settings.cart_item_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.cart_item_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+                    <div class="valgara-cart-item-content">
+                      <!-- Product Image -->
+                      <div class="valgara-cart-item-image-wrapper">
+                        {%- if item.image != blank -%}
+                          <a href="{{ item.url }}" class="valgara-cart-item-link">
+                            <img
+                              src="{{ item.image | image_url: width: 128 }}"
+                              alt="{{ item.image.alt | escape | default: item.product.title | escape }}"
+                              class="valgara-cart-item-img"
+                              loading="lazy"
+                              width="128"
+                              height="128"
+                            >
+                          </a>
+                        {%- else -%}
+                          {{ 'product-1' | placeholder_svg_tag: 'valgara-cart-item-img' }}
+                        {%- endif -%}
+                      </div>
+
+                      <!-- Product Details -->
+                      <div class="valgara-cart-item-details">
+                        <a href="{{ item.url }}" class="valgara-cart-item-title" style="font-size: {{ section.settings.product_title_size | default: 16 }}px; color: {{ section.settings.product_title_color | default: '#FFFFFF' }};">
+                          {{ item.product.title | escape }}
+                        </a>
+                        
+                        <div class="valgara-cart-item-variants">
+                          {%- if item.product.has_only_default_variant == false -%}
+                            {%- for option in item.options_with_values -%}
+                              <p class="valgara-cart-item-variant" style="font-size: {{ section.settings.variant_text_size | default: 14 }}px; color: {{ section.settings.variant_text_color | default: '#8B8B8B' }};">
+                                {{ option.name }}: <span style="color: {{ section.settings.variant_value_color | default: '#FFFFFF' }};">{{ option.value }}</span>
+                              </p>
+                            {%- endfor -%}
+                          {%- endif -%}
+                        </div>
+
+                        <p class="valgara-cart-item-price" style="font-size: {{ section.settings.price_size | default: 18 }}px; color: {{ section.settings.price_color | default: '#B8860B' }};">
+                          {%- if item.original_price != item.final_price -%}
+                            <span class="valgara-cart-item-price-original" style="color: {{ section.settings.price_original_color | default: '#8B8B8B' }};">{{ item.original_price | money_without_currency | remove: '.00' }} EGP</span>
+                            <span class="valgara-cart-item-price-final">{{ item.final_price | money_without_currency | remove: '.00' }} EGP</span>
+                          {%- else -%}
+                            {{ item.original_price | money_without_currency | remove: '.00' }} EGP
+                          {%- endif -%}
+                        </p>
+                      </div>
+
+                      <!-- Quantity Controls and Actions -->
+                      <div class="valgara-cart-item-actions">
+                        <!-- Quantity Controls -->
+                        <div class="valgara-cart-quantity-section">
+                          <div class="valgara-cart-quantity-controls" style="border-color: {{ section.settings.quantity_border_color | default: 'rgba(184, 134, 11, 0.3)' }}; background-color: {{ section.settings.quantity_bg_color | default: 'rgba(26, 26, 26, 0.6)' }};">
+                            <button
+                              type="button"
+                              class="valgara-cart-quantity-button"
+                              onclick="valgaraDecreaseQuantity({{ item.index | plus: 1 }})"
+                              style="font-size: {{ section.settings.quantity_button_size | default: 16 }}px; color: {{ section.settings.quantity_button_color | default: '#FFFFFF' }};"
+                            >
+                              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                              </svg>
+                            </button>
+                            <input
+                              type="number"
+                              name="updates[]"
+                              value="{{ item.quantity }}"
+                              min="0"
+                              id="Quantity-{{ item.index | plus: 1 }}"
+                              data-index="{{ item.index | plus: 1 }}"
+                              class="valgara-cart-quantity-input"
+                              style="font-size: {{ section.settings.quantity_value_size | default: 16 }}px; color: {{ section.settings.quantity_value_color | default: '#FFFFFF' }};"
+                            >
+                            <button
+                              type="button"
+                              class="valgara-cart-quantity-button"
+                              onclick="valgaraIncreaseQuantity({{ item.index | plus: 1 }})"
+                              style="font-size: {{ section.settings.quantity_button_size | default: 16 }}px; color: {{ section.settings.quantity_button_color | default: '#FFFFFF' }};"
+                            >
+                              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+
+                        <!-- Item Total -->
+                        <div class="valgara-cart-item-total-section">
+                          <p class="valgara-cart-item-total-label" style="font-size: {{ section.settings.item_total_label_size | default: 14 }}px; color: {{ section.settings.item_total_label_color | default: '#8B8B8B' }};">Item Total</p>
+                          <p class="valgara-cart-item-total-price" style="font-size: {{ section.settings.item_total_size | default: 18 }}px; color: {{ section.settings.item_total_color | default: '#B8860B' }};">
+                            {%- if item.original_line_price != item.final_line_price -%}
+                              <span class="valgara-cart-item-price-original" style="color: {{ section.settings.price_original_color | default: '#8B8B8B' }};">{{ item.original_line_price | money_without_currency | remove: '.00' }} EGP</span>
+                              <span class="valgara-cart-item-price-final">{{ item.final_line_price | money_without_currency | remove: '.00' }} EGP</span>
+                            {%- else -%}
+                              {{ item.original_line_price | money_without_currency | remove: '.00' }} EGP
+                            {%- endif -%}
+                          </p>
+                        </div>
+
+                        <!-- Remove Button -->
+                        <cart-remove-button id="Remove-{{ item.index | plus: 1 }}" data-index="{{ item.index | plus: 1 }}">
+                          <a
+                            href="{{ item.url_to_remove }}"
+                            class="valgara-cart-remove-button"
+                            aria-label="{{ 'sections.cart.remove_title' | t: title: item.title | escape }}"
+                            style="color: {{ section.settings.remove_button_color | default: '#8B8B8B' }}; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;"
+                          >
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="{{ section.settings.remove_button_size | default: 20 }}" height="{{ section.settings.remove_button_size | default: 20 }}">
+                              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                            </svg>
+                          </a>
+                        </cart-remove-button>
+                      </div>
+                    </div>
+                  </div>
+                {%- endfor -%}
+              </div>
+            </cart-items>
+          </form>
+
+          <!-- Continue Shopping Button -->
+          <div class="valgara-cart-continue-shopping">
+            <a href="{{ routes.collections_url }}" class="valgara-cart-continue-button" style="border-color: {{ section.settings.continue_button_border_color | default: 'rgba(184, 134, 11, 0.3)' }}; color: {{ section.settings.continue_button_color | default: '#FFFFFF' }};">
+              <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+              Continue Shopping
+            </a>
+          </div>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="valgara-cart-summary-section">
+          <div class="valgara-cart-summary-card" style="background-color: {{ section.settings.summary_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.summary_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+            <div class="valgara-cart-summary-header">
+              <h3 class="valgara-cart-summary-title" style="font-size: {{ section.settings.summary_title_size | default: 16 }}px; color: {{ section.settings.summary_title_color | default: '#B8860B' }};">
+                ORDER SUMMARY
+              </h3>
+            </div>
+            <div class="valgara-cart-summary-content">
+              <!-- Discount Code -->
+              <div class="valgara-cart-discount-code" style="margin-bottom: 1rem; padding-bottom: 1rem; border-bottom: 1px solid {{ section.settings.summary_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+                <form action="{{ routes.cart_url }}" method="post" id="discount-form">
+                  <div style="display: flex; gap: 0.5rem;">
+                    <input
+                      type="text"
+                      name="discount"
+                      id="discount-code-input"
+                      placeholder="Discount code"
+                      class="valgara-cart-discount-input"
+                      style="flex: 1; padding: 0.5rem 0.75rem; font-size: {{ section.settings.discount_input_size | default: 14 }}px; background-color: {{ section.settings.discount_input_bg_color | default: '#0A0A0A' }}; border: 1px solid {{ section.settings.discount_input_border_color | default: 'rgba(184, 134, 11, 0.3)' }}; border-radius: {{ section.settings.discount_input_radius | default: 4 }}px; color: {{ section.settings.discount_input_text_color | default: '#FFFFFF' }};"
+                    >
+                    <button
+                      type="submit"
+                      class="valgara-cart-discount-button"
+                      style="padding: 0.5rem 1rem; font-size: {{ section.settings.discount_button_size | default: 14 }}px; background-color: {{ section.settings.discount_button_bg_color | default: '#B8860B' }}; color: {{ section.settings.discount_button_text_color | default: '#0A0A0A' }}; border: none; border-radius: {{ section.settings.discount_button_radius | default: 4 }}px; cursor: pointer; font-weight: 500;"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                </form>
+                {%- if cart.cart_level_discount_applications.size > 0 -%}
+                  <div class="valgara-cart-applied-discounts" style="margin-top: 0.75rem;">
+                    {%- for discount in cart.cart_level_discount_applications -%}
+                      <div class="valgara-cart-discount-item" style="display: flex; align-items: center; justify-content: space-between; padding: 0.5rem 0; font-size: {{ section.settings.discount_text_size | default: 12 }}px; color: {{ section.settings.discount_text_color | default: '#8B8B8B' }};">
+                        <span style="display: flex; align-items: center; gap: 0.5rem;">
+                          <span style="color: {{ section.settings.discount_icon_color | default: '#B8860B' }};">✦</span>
+                          {{ discount.title | escape }}
+                        </span>
+                        <span style="color: {{ section.settings.discount_amount_color | default: '#B8860B' }}; font-weight: 600;">
+                          -{{ discount.total_allocated_amount | money_without_currency | remove: '.00' }} EGP
+                        </span>
+                      </div>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div>
+
+              <!-- Price Breakdown -->
+              <div class="valgara-cart-summary-totals">
+                <div class="valgara-cart-summary-row">
+                  <span class="valgara-cart-summary-label" style="font-size: {{ section.settings.summary_label_size | default: 14 }}px; color: {{ section.settings.summary_label_color | default: '#8B8B8B' }};">Subtotal:</span>
+                  <span class="valgara-cart-summary-value" style="font-size: {{ section.settings.summary_value_size | default: 14 }}px; color: {{ section.settings.summary_value_color | default: '#FFFFFF' }};">
+                    {{ cart.total_price | money_without_currency | remove: '.00' }} EGP
+                  </span>
+                </div>
+                <div class="valgara-cart-summary-row">
+                  <span class="valgara-cart-summary-label" style="font-size: {{ section.settings.summary_label_size | default: 14 }}px; color: {{ section.settings.summary_label_color | default: '#8B8B8B' }};">Shipping:</span>
+                  <span class="valgara-cart-summary-value" style="font-size: {{ section.settings.summary_value_size | default: 14 }}px; color: {{ section.settings.summary_value_color | default: '#FFFFFF' }};">
+                    {%- assign shipping_cost_value = shop.metafields.custom.default_shipping_cost | default: section.settings.shipping_cost | default: 60 -%}
+                    {{ shipping_cost_value }} EGP
+                  </span>
+                </div>
+                <p class="valgara-cart-summary-shipping-note" style="font-size: {{ section.settings.shipping_note_size | default: 12 }}px; color: {{ section.settings.shipping_note_color | default: '#8B8B8B' }};">
+                  Standard Shipping - 5-7 business days
+                </p>
+                <div class="valgara-cart-summary-total-row">
+                  <span class="valgara-cart-summary-total-label" style="font-size: {{ section.settings.summary_total_label_size | default: 16 }}px; color: {{ section.settings.summary_total_label_color | default: '#FFFFFF' }};">Total:</span>
+                  <span class="valgara-cart-summary-total-value" style="font-size: {{ section.settings.summary_total_value_size | default: 18 }}px; color: {{ section.settings.summary_total_value_color | default: '#B8860B' }};">
+                    {%- assign shipping_cost = shipping_cost_value | times: 100 -%}
+                    {{ cart.total_price | plus: shipping_cost | money_without_currency | remove: '.00' }} EGP
+                  </span>
+                </div>
+              </div>
+
+              <!-- Estimated Delivery -->
+              <div class="valgara-cart-summary-delivery" style="background-color: {{ section.settings.delivery_bg_color | default: '#0A0A0A' }};">
+                <div class="valgara-cart-summary-delivery-header">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="12" height="12" style="color: {{ section.settings.delivery_icon_color | default: '#B8860B' }};">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                  </svg>
+                  <span class="valgara-cart-summary-delivery-title" style="font-size: {{ section.settings.delivery_title_size | default: 12 }}px; color: {{ section.settings.delivery_title_color | default: '#FFFFFF' }};">Estimated Delivery</span>
+                </div>
+                <p class="valgara-cart-summary-delivery-text" style="font-size: {{ section.settings.delivery_text_size | default: 12 }}px; color: {{ section.settings.delivery_text_color | default: '#8B8B8B' }};">
+                  5-7 business days
+                </p>
+              </div>
+
+              <!-- Checkout Button -->
+              {%- if section.settings.order_details_page_url != blank -%}
+                <a
+                  href="{{ section.settings.order_details_page_url }}"
+                  class="valgara-cart-checkout-button"
+                  style="font-size: {{ section.settings.button_font_size | default: 16 }}px; padding: {{ section.settings.button_padding_vertical | default: 12 }}px {{ section.settings.button_padding_horizontal | default: 24 }}px; border-radius: {{ section.settings.button_border_radius | default: 4 }}px; background-color: {{ section.settings.button_bg_color | default: '#B8860B' }}; color: {{ section.settings.button_text_color | default: '#0A0A0A' }}; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 0.5rem;"
+                >
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                  PROCEED TO CHECKOUT
+                </a>
+              {%- else -%}
+                <button
+                  type="submit"
+                  name="checkout"
+                  form="cart"
+                  class="valgara-cart-checkout-button"
+                  style="font-size: {{ section.settings.button_font_size | default: 16 }}px; padding: {{ section.settings.button_padding_vertical | default: 12 }}px {{ section.settings.button_padding_horizontal | default: 24 }}px; border-radius: {{ section.settings.button_border_radius | default: 4 }}px; background-color: {{ section.settings.button_bg_color | default: '#B8860B' }}; color: {{ section.settings.button_text_color | default: '#0A0A0A' }};"
+                >
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                  PROCEED TO CHECKOUT
+                </button>
+              {%- endif -%}
+
+              <!-- Security Notice -->
+              <div class="valgara-cart-summary-security">
+                <p class="valgara-cart-summary-security-text" style="font-size: {{ section.settings.security_text_size | default: 12 }}px; color: {{ section.settings.security_text_color | default: '#8B8B8B' }};">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="12" height="12" style="color: {{ section.settings.security_icon_color | default: '#B8860B' }};">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  Secure checkout protected by SSL encryption
+                </p>
+              </div>
+            </div>
+          </div>
+      </div>
+    {%- else -%}
+      <!-- Empty Cart -->
+      <div class="valgara-cart-empty">
+        <div class="valgara-cart-empty-content">
+          <svg class="valgara-cart-empty-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" width="64" height="64" style="color: {{ section.settings.empty_icon_color | default: 'rgba(184, 134, 11, 0.5)' }};">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <div class="valgara-cart-empty-star" style="font-size: {{ section.settings.empty_star_size | default: 48 }}px; color: {{ section.settings.empty_star_color | default: '#B8860B' }};">✦</div>
+          <h2 class="valgara-cart-empty-title" style="font-size: {{ section.settings.empty_title_size | default: 24 }}px; color: {{ section.settings.empty_title_color | default: '#FFFFFF' }};">
+            YOUR CART IS EMPTY
+          </h2>
+          <p class="valgara-cart-empty-text" style="font-size: {{ section.settings.empty_text_size | default: 16 }}px; color: {{ section.settings.empty_text_color | default: '#8B8B8B' }};">
+            Looks like you haven't added anything to your cart yet.
+          </p>
+          <a href="{{ routes.collections_url }}" class="valgara-cart-empty-button" style="font-size: {{ section.settings.empty_button_size | default: 16 }}px; padding: {{ section.settings.empty_button_padding_vertical | default: 12 }}px {{ section.settings.empty_button_padding_horizontal | default: 24 }}px; border-radius: {{ section.settings.empty_button_border_radius | default: 4 }}px; background-color: {{ section.settings.empty_button_bg_color | default: '#B8860B' }}; color: {{ section.settings.empty_button_text_color | default: '#0A0A0A' }}; text-decoration: none;">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            Continue Shopping
+          </a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+<script>
+  function valgaraDecreaseQuantity(index) {
+    const input = document.getElementById('Quantity-' + index);
+    if (!input) return;
+    
+    const currentValue = parseInt(input.value) || 0;
+    const newValue = Math.max(0, currentValue - 1);
+    input.value = newValue;
+    
+    // Submit form to update cart
+    const form = document.getElementById('cart');
+    if (form) {
+      form.submit();
+    }
+  }
+  
+  function valgaraIncreaseQuantity(index) {
+    const input = document.getElementById('Quantity-' + index);
+    if (!input) return;
+    
+    const currentValue = parseInt(input.value) || 0;
+    input.value = currentValue + 1;
+    
+    // Submit form to update cart
+    const form = document.getElementById('cart');
+    if (form) {
+      form.submit();
+    }
+  }
+
+  // Handle discount code form submission
+  document.addEventListener('DOMContentLoaded', function() {
+    const discountForm = document.getElementById('discount-form');
+    if (discountForm) {
+      discountForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const discountInput = document.getElementById('discount-code-input');
+        const discountCode = discountInput.value.trim();
+        
+        if (!discountCode) {
+          alert('Please enter a discount code');
+          return;
+        }
+
+        // Apply discount code via Shopify Cart API
+        fetch('{{ routes.cart_update_url }}', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            discount: discountCode
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          if (data.errors) {
+            alert('Invalid discount code. Please try again.');
+          } else {
+            // Reload page to show updated cart with discount
+            window.location.reload();
+          }
+        })
+        .catch(error => {
+          console.error('Error applying discount code:', error);
+          alert('Error applying discount code. Please try again.');
+        });
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Valgara Cart",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "range",
+      "id": "back_button_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Back button text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Star icon size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Cart title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Cart subtitle size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "product_title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Product title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "variant_text_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Variant text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Product price size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "quantity_button_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Quantity button size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "quantity_value_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Quantity value size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "item_total_label_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Item total label size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "item_total_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Item total price size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "summary_title_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "summary_label_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary label size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "summary_value_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary value size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "summary_total_label_size",
+      "min": 14,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary total label size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "summary_total_value_size",
+      "min": 16,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary total value size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "shipping_note_size",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Shipping note size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "delivery_title_size",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Delivery title size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "delivery_text_size",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Delivery text size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "security_text_size",
+      "min": 10,
+      "max": 14,
+      "step": 1,
+      "unit": "px",
+      "label": "Security text size",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Checkout button font size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Button vertical padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Button horizontal padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Button border radius",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Empty Cart Settings"
+    },
+    {
+      "type": "range",
+      "id": "empty_star_size",
+      "min": 32,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "label": "Empty cart star size",
+      "default": 48
+    },
+    {
+      "type": "range",
+      "id": "empty_title_size",
+      "min": 18,
+      "max": 36,
+      "step": 2,
+      "unit": "px",
+      "label": "Empty cart title size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "empty_text_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Empty cart text size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "empty_button_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Empty cart button font size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "empty_button_padding_vertical",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Empty cart button vertical padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "empty_button_padding_horizontal",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Empty cart button horizontal padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "empty_button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Empty cart button border radius",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Discount Code Settings"
+    },
+    {
+      "type": "range",
+      "id": "discount_input_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Discount input text size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "discount_input_bg_color",
+      "label": "Discount input background color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "discount_input_border_color",
+      "label": "Discount input border color",
+      "default": "rgba(184, 134, 11, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "discount_input_text_color",
+      "label": "Discount input text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "discount_input_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Discount input border radius",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "discount_button_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Discount button text size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "discount_button_bg_color",
+      "label": "Discount button background color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "discount_button_text_color",
+      "label": "Discount button text color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "range",
+      "id": "discount_button_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Discount button border radius",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "discount_text_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Applied discount text size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "discount_text_color",
+      "label": "Applied discount text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "discount_icon_color",
+      "label": "Applied discount icon color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "discount_amount_color",
+      "label": "Applied discount amount color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "number",
+      "id": "shipping_cost",
+      "label": "Shipping cost (EGP)",
+      "default": 60,
+      "info": "Default shipping cost in EGP. Can be overridden by shop metafield 'custom.default_shipping_cost'"
+    },
+    {
+      "type": "url",
+      "id": "order_details_page_url",
+      "label": "Order details page URL",
+      "info": "URL of the order details page (e.g., /pages/order-details). Leave empty to use default checkout."
+    },
+    {
+      "type": "range",
+      "id": "side_margin_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (mobile)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "side_margin_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (desktop)",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color_start",
+      "label": "Background color (start)",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "background_color_mid",
+      "label": "Background color (middle)",
+      "default": "#0F2A1A"
+    },
+    {
+      "type": "color",
+      "id": "background_color_end",
+      "label": "Background color (end)",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "back_button_color",
+      "label": "Back button color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star icon color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Cart title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Cart subtitle color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "cart_item_bg_color",
+      "label": "Cart item background color",
+      "default": "rgba(26, 26, 26, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "cart_item_border_color",
+      "label": "Cart item border color",
+      "default": "rgba(184, 134, 11, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "product_title_color",
+      "label": "Product title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "variant_text_color",
+      "label": "Variant text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "variant_value_color",
+      "label": "Variant value color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "price_color",
+      "label": "Price color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "price_original_color",
+      "label": "Original price (strikethrough) color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "quantity_border_color",
+      "label": "Quantity border color",
+      "default": "rgba(184, 134, 11, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "quantity_bg_color",
+      "label": "Quantity background color",
+      "default": "rgba(26, 26, 26, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "quantity_button_color",
+      "label": "Quantity button color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "quantity_value_color",
+      "label": "Quantity value color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "item_total_label_color",
+      "label": "Item total label color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "item_total_color",
+      "label": "Item total price color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "remove_button_color",
+      "label": "Remove button color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "range",
+      "id": "remove_button_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Remove button icon size",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "continue_button_border_color",
+      "label": "Continue shopping button border color",
+      "default": "rgba(184, 134, 11, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "continue_button_color",
+      "label": "Continue shopping button color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "summary_bg_color",
+      "label": "Summary card background color",
+      "default": "rgba(26, 26, 26, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "summary_border_color",
+      "label": "Summary card border color",
+      "default": "rgba(184, 134, 11, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "summary_title_color",
+      "label": "Summary title color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "summary_label_color",
+      "label": "Summary label color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "summary_value_color",
+      "label": "Summary value color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "summary_total_label_color",
+      "label": "Summary total label color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "summary_total_value_color",
+      "label": "Summary total value color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "shipping_note_color",
+      "label": "Shipping note color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "delivery_bg_color",
+      "label": "Delivery box background color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "delivery_icon_color",
+      "label": "Delivery icon color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "delivery_title_color",
+      "label": "Delivery title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "delivery_text_color",
+      "label": "Delivery text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "label": "Checkout button background color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Checkout button text color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "security_text_color",
+      "label": "Security text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "security_icon_color",
+      "label": "Security icon color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "empty_icon_color",
+      "label": "Empty cart icon color",
+      "default": "rgba(184, 134, 11, 0.5)"
+    },
+    {
+      "type": "color",
+      "id": "empty_star_color",
+      "label": "Empty cart star color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "empty_title_color",
+      "label": "Empty cart title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "empty_text_color",
+      "label": "Empty cart text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "empty_button_bg_color",
+      "label": "Empty cart button background color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "empty_button_text_color",
+      "label": "Empty cart button text color",
+      "default": "#0A0A0A"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Valgara Cart"
+    }
+  ]
+}
+{% endschema %}

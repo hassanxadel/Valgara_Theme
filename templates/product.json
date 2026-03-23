@@ -1,0 +1,25 @@
+{
+  "sections": {
+    "main": {
+      "type": "valgara-main-product",
+      "settings": {
+        "title_size": 24,
+        "price_size": 20,
+        "features_title_size": 16,
+        "feature_item_size": 14,
+        "color_title_size": 16,
+        "color_selected_size": 12,
+        "size_title_size": 16,
+        "quantity_title_size": 16,
+        "total_label_size": 16,
+        "total_price_size": 18,
+        "button_font_size": 16,
+        "button_padding_vertical": 8,
+        "button_padding_horizontal": 16
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

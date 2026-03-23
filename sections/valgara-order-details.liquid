@@ -1,0 +1,876 @@
+{% comment %}
+  Valgara Order Details Section - Converted from React OrderDetails Component
+  Features:
+  - Dark green gradient background
+  - Customer information form
+  - Shipping address form
+  - Shipping method selection
+  - Payment method selection
+  - Special instructions
+  - Order summary sidebar
+  - Yellow/gold accents matching React design
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'valgara-order-details.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'valgara-order-details.css' | asset_url }}"></noscript>
+
+<section class="valgara-order-section" style="background: linear-gradient(135deg, {{ section.settings.background_color_start | default: '#0A0A0A' }} 0%, {{ section.settings.background_color_mid | default: '#0F2A1A' }} 50%, {{ section.settings.background_color_end | default: '#1A1A1A' }} 100%); min-height: 100vh; --mobile-margin: {{ section.settings.side_margin_mobile | default: 16 }}px; --desktop-margin: {{ section.settings.side_margin_desktop | default: 48 }}px;">
+  <div class="valgara-order-container">
+    <!-- Back Button -->
+    <div class="valgara-order-back">
+      <a href="{{ routes.collections_url }}" class="valgara-order-back-button" style="font-size: {{ section.settings.back_button_size | default: 14 }}px; color: {{ section.settings.back_button_color | default: '#FFFFFF' }};">
+        <svg class="valgara-order-back-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to Product
+      </a>
+    </div>
+
+    <!-- Page Header -->
+    <div class="valgara-order-header">
+      <div class="valgara-order-header-star" style="font-size: {{ section.settings.star_size | default: 32 }}px; color: {{ section.settings.star_color | default: '#B8860B' }};">✦</div>
+      <h1 class="valgara-order-title" style="font-size: {{ section.settings.title_size | default: 32 }}px; color: {{ section.settings.title_color | default: '#FFFFFF' }};">
+        ORDER DETAILS
+      </h1>
+      <p class="valgara-order-subtitle" style="font-size: {{ section.settings.subtitle_size | default: 14 }}px; color: {{ section.settings.subtitle_color | default: '#8B8B8B' }};">
+        Complete your order information
+      </p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="valgara-order-content">
+      <!-- Order Form -->
+      <div class="valgara-order-form-section">
+        <form action="/cart" method="post" id="cart" class="valgara-order-form" enctype="multipart/form-data">
+          <!-- Customer Information -->
+          <div class="valgara-order-card" style="background-color: {{ section.settings.card_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.card_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+            <div class="valgara-order-card-header">
+              <h3 class="valgara-order-card-title" style="font-size: {{ section.settings.card_title_size | default: 16 }}px; color: {{ section.settings.card_title_color | default: '#B8860B' }};">
+                CUSTOMER INFORMATION
+              </h3>
+            </div>
+            <div class="valgara-order-card-content">
+              <div class="valgara-order-form-row">
+                <div class="valgara-order-form-group">
+                  <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                    First Name *
+                  </label>
+                  <input type="text" name="customer[first_name]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+                </div>
+                <div class="valgara-order-form-group">
+                  <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                    Last Name *
+                  </label>
+                  <input type="text" name="customer[last_name]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+                </div>
+              </div>
+              <div class="valgara-order-form-group">
+                <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                  Email Address *
+                </label>
+                <input type="email" name="customer[email]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+              </div>
+              <div class="valgara-order-form-group">
+                <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                  Phone Number *
+                </label>
+                <input type="tel" name="customer[phone]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Address -->
+          <div class="valgara-order-card" style="background-color: {{ section.settings.card_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.card_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+            <div class="valgara-order-card-header">
+              <h3 class="valgara-order-card-title" style="font-size: {{ section.settings.card_title_size | default: 16 }}px; color: {{ section.settings.card_title_color | default: '#B8860B' }};">
+                SHIPPING ADDRESS
+              </h3>
+            </div>
+            <div class="valgara-order-card-content">
+              <div class="valgara-order-form-group">
+                <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                  Street Address *
+                </label>
+                <input type="text" name="shipping[address1]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+              </div>
+              <div class="valgara-order-form-group">
+                <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                  Apartment, Suite, etc. (Optional)
+                </label>
+                <input type="text" name="shipping[address2]" class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+              </div>
+              <div class="valgara-order-form-row">
+                <div class="valgara-order-form-group">
+                  <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                    City *
+                  </label>
+                  <input type="text" name="shipping[city]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+                </div>
+                <div class="valgara-order-form-group">
+                  <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                    Government *
+                  </label>
+                  <input type="text" name="shipping[province]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+                </div>
+              </div>
+              <div class="valgara-order-form-group">
+                <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                  Postal Code *
+                </label>
+                <input type="text" name="shipping[zip]" required class="valgara-order-input" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};">
+              </div>
+            </div>
+          </div>
+
+          <!-- Shipping Method -->
+          <div class="valgara-order-card" style="background-color: {{ section.settings.card_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.card_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+            <div class="valgara-order-card-header">
+              <h3 class="valgara-order-card-title" style="font-size: {{ section.settings.card_title_size | default: 16 }}px; color: {{ section.settings.card_title_color | default: '#B8860B' }};">
+                SHIPPING METHOD
+              </h3>
+            </div>
+            <div class="valgara-order-card-content">
+              <div class="valgara-order-method-option" style="border-color: {{ section.settings.method_border_color | default: 'rgba(184, 134, 11, 0.5)' }}; background-color: {{ section.settings.method_bg_color | default: 'rgba(184, 134, 11, 0.1)' }};">
+                <div class="valgara-order-method-info">
+                  <div class="valgara-order-method-icon" style="color: {{ section.settings.method_icon_color | default: '#B8860B' }};">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="valgara-order-method-name" style="font-size: {{ section.settings.method_name_size | default: 14 }}px; color: {{ section.settings.method_name_color | default: '#FFFFFF' }};">
+                      Standard Shipping
+                    </div>
+                    <div class="valgara-order-method-desc" style="font-size: {{ section.settings.method_desc_size | default: 12 }}px; color: {{ section.settings.method_desc_color | default: '#8B8B8B' }};">
+                      5-7 business days
+                    </div>
+                  </div>
+                </div>
+                <div class="valgara-order-method-price" style="font-size: {{ section.settings.method_price_size | default: 14 }}px; color: {{ section.settings.method_price_color | default: '#B8860B' }};">
+                  {{ section.settings.shipping_cost | default: 60 }} EGP
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="valgara-order-card" style="background-color: {{ section.settings.card_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.card_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+            <div class="valgara-order-card-header">
+              <h3 class="valgara-order-card-title" style="font-size: {{ section.settings.card_title_size | default: 16 }}px; color: {{ section.settings.card_title_color | default: '#B8860B' }};">
+                PAYMENT METHOD
+              </h3>
+            </div>
+            <div class="valgara-order-card-content">
+              <div class="valgara-order-method-option" style="border-color: {{ section.settings.method_border_color | default: 'rgba(184, 134, 11, 0.5)' }}; background-color: {{ section.settings.method_bg_color | default: 'rgba(184, 134, 11, 0.1)' }};">
+                <div class="valgara-order-method-info">
+                  <div class="valgara-order-method-icon" style="color: {{ section.settings.method_icon_color | default: '#B8860B' }};">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="valgara-order-method-name" style="font-size: {{ section.settings.method_name_size | default: 14 }}px; color: {{ section.settings.method_name_color | default: '#FFFFFF' }};">
+                      Cash on Delivery
+                    </div>
+                    <div class="valgara-order-method-desc" style="font-size: {{ section.settings.method_desc_size | default: 12 }}px; color: {{ section.settings.method_desc_color | default: '#8B8B8B' }};">
+                      Pay when you receive your order
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Special Instructions -->
+          <div class="valgara-order-card" style="background-color: {{ section.settings.card_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.card_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+            <div class="valgara-order-card-header">
+              <h3 class="valgara-order-card-title" style="font-size: {{ section.settings.card_title_size | default: 16 }}px; color: {{ section.settings.card_title_color | default: '#B8860B' }};">
+                SPECIAL INSTRUCTIONS
+              </h3>
+            </div>
+            <div class="valgara-order-card-content">
+              <label class="valgara-order-label" style="font-size: {{ section.settings.label_size | default: 14 }}px; color: {{ section.settings.label_color | default: '#FFFFFF' }};">
+                Delivery Notes (Optional)
+              </label>
+              <textarea name="note" rows="3" class="valgara-order-textarea" style="font-size: {{ section.settings.input_size | default: 14 }}px; background-color: {{ section.settings.input_bg_color | default: '#0A0A0A' }}; border-color: {{ section.settings.input_border_color | default: 'rgba(139, 139, 139, 0.3)' }}; color: {{ section.settings.input_text_color | default: '#FFFFFF' }};" placeholder="Any special delivery instructions, preferred delivery time, etc..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Order Summary -->
+      <div class="valgara-order-summary-section">
+        <div class="valgara-order-summary-card" style="background-color: {{ section.settings.summary_bg_color | default: 'rgba(26, 26, 26, 0.6)' }}; border-color: {{ section.settings.summary_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+          <div class="valgara-order-summary-header">
+            <h3 class="valgara-order-summary-title" style="font-size: {{ section.settings.summary_title_size | default: 16 }}px; color: {{ section.settings.summary_title_color | default: '#B8860B' }};">
+              ORDER SUMMARY
+            </h3>
+          </div>
+          <div class="valgara-order-summary-content">
+            {%- if cart.item_count > 0 -%}
+              {%- for item in cart.items limit: 1 -%}
+                <div class="valgara-order-summary-product">
+                  <div class="valgara-order-summary-image">
+                    {%- if item.image != blank -%}
+                      <img
+                        src="{{ item.image | image_url: width: 64 }}"
+                        alt="{{ item.product.title | escape }}"
+                        width="64"
+                        height="64"
+                        loading="lazy"
+                      >
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'valgara-order-summary-placeholder' }}
+                    {%- endif -%}
+                  </div>
+                  <div class="valgara-order-summary-details">
+                    <h4 class="valgara-order-summary-product-name" style="font-size: {{ section.settings.summary_product_name_size | default: 14 }}px; color: {{ section.settings.summary_product_name_color | default: '#FFFFFF' }};">
+                      {{ item.product.title | escape }}
+                    </h4>
+                    {%- if item.product.has_only_default_variant == false -%}
+                      {%- for option in item.options_with_values -%}
+                        <p class="valgara-order-summary-product-option" style="font-size: {{ section.settings.summary_product_option_size | default: 12 }}px; color: {{ section.settings.summary_product_option_color | default: '#8B8B8B' }};">
+                          {{ option.name }}: {{ option.value }}
+                        </p>
+                      {%- endfor -%}
+                    {%- endif -%}
+                    <p class="valgara-order-summary-product-option" style="font-size: {{ section.settings.summary_product_option_size | default: 12 }}px; color: {{ section.settings.summary_product_option_color | default: '#8B8B8B' }};">
+                      Qty: {{ item.quantity }}
+                    </p>
+                    <p class="valgara-order-summary-product-price" style="font-size: {{ section.settings.summary_product_price_size | default: 14 }}px; color: {{ section.settings.summary_product_price_color | default: '#B8860B' }};">
+                      {{ item.price | money_without_currency | remove: '.00' }} EGP
+                    </p>
+                  </div>
+                </div>
+              {%- endfor -%}
+
+              <div class="valgara-order-summary-totals">
+                <div class="valgara-order-summary-row">
+                  <span class="valgara-order-summary-label" style="font-size: {{ section.settings.summary_label_size | default: 14 }}px; color: {{ section.settings.summary_label_color | default: '#8B8B8B' }};">Subtotal:</span>
+                  <span class="valgara-order-summary-value" style="font-size: {{ section.settings.summary_value_size | default: 14 }}px; color: {{ section.settings.summary_value_color | default: '#FFFFFF' }};">
+                    {{ cart.total_price | money_without_currency | remove: '.00' }} EGP
+                  </span>
+                </div>
+                <div class="valgara-order-summary-row">
+                  <span class="valgara-order-summary-label" style="font-size: {{ section.settings.summary_label_size | default: 14 }}px; color: {{ section.settings.summary_label_color | default: '#8B8B8B' }};">Shipping:</span>
+                  <span class="valgara-order-summary-value" style="font-size: {{ section.settings.summary_value_size | default: 14 }}px; color: {{ section.settings.summary_value_color | default: '#FFFFFF' }};">
+                    {{ section.settings.shipping_cost | default: 60 }} EGP
+                  </span>
+                </div>
+                <p class="valgara-order-summary-shipping-note" style="font-size: {{ section.settings.summary_shipping_note_size | default: 12 }}px; color: {{ section.settings.summary_shipping_note_color | default: '#8B8B8B' }};">
+                  Standard Shipping - 5-7 business days
+                </p>
+                <div class="valgara-order-summary-total-row">
+                  <span class="valgara-order-summary-total-label" style="font-size: {{ section.settings.summary_total_label_size | default: 16 }}px; color: {{ section.settings.summary_total_label_color | default: '#FFFFFF' }};">Total:</span>
+                  <span class="valgara-order-summary-total-value" style="font-size: {{ section.settings.summary_total_value_size | default: 18 }}px; color: {{ section.settings.summary_total_value_color | default: '#B8860B' }};">
+                    {%- assign shipping_cost = section.settings.shipping_cost | default: 60 | times: 100 -%}
+                    {{ cart.total_price | plus: shipping_cost | money_without_currency | remove: '.00' }} EGP
+                  </span>
+                </div>
+              </div>
+
+              <div class="valgara-order-summary-delivery" style="background-color: {{ section.settings.delivery_bg_color | default: '#0A0A0A' }};">
+                <div class="valgara-order-summary-delivery-header">
+                  <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="12" height="12" style="color: {{ section.settings.delivery_icon_color | default: '#B8860B' }};">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+                  </svg>
+                  <span class="valgara-order-summary-delivery-title" style="font-size: {{ section.settings.delivery_title_size | default: 12 }}px; color: {{ section.settings.delivery_title_color | default: '#FFFFFF' }};">Estimated Delivery</span>
+                </div>
+                <p class="valgara-order-summary-delivery-text" style="font-size: {{ section.settings.delivery_text_size | default: 12 }}px; color: {{ section.settings.delivery_text_color | default: '#8B8B8B' }};">
+                  5-7 business days
+                </p>
+              </div>
+
+              <button
+                type="submit"
+                name="checkout"
+                form="cart"
+                class="valgara-order-submit-button"
+                style="font-size: {{ section.settings.submit_button_size | default: 16 }}px; padding: {{ section.settings.submit_button_padding_vertical | default: 12 }}px {{ section.settings.submit_button_padding_horizontal | default: 24 }}px; border-radius: {{ section.settings.submit_button_radius | default: 4 }}px; background-color: {{ section.settings.submit_button_bg_color | default: '#B8860B' }}; color: {{ section.settings.submit_button_text_color | default: '#0A0A0A' }};"
+              >
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" width="16" height="16">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+                PLACE ORDER - {%- assign shipping_cost = section.settings.shipping_cost | default: 60 | times: 100 -%}{{ cart.total_price | plus: shipping_cost | money_without_currency | remove: '.00' }} EGP
+              </button>
+
+              <div class="valgara-order-summary-security">
+                <p class="valgara-order-summary-security-text" style="font-size: {{ section.settings.security_text_size | default: 12 }}px; color: {{ section.settings.security_text_color | default: '#8B8B8B' }};">
+                  <span style="color: {{ section.settings.security_icon_color | default: '#B8860B' }};">✦</span> Secure checkout protected by SSL encryption
+                </p>
+              </div>
+            {%- else -%}
+              <div class="valgara-order-summary-empty">
+                <p style="color: {{ section.settings.empty_text_color | default: '#8B8B8B' }};">Your cart is empty</p>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Valgara Order Details",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "side_margin_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (mobile)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "side_margin_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (desktop)",
+      "default": 48
+    },
+    {
+      "type": "number",
+      "id": "shipping_cost",
+      "label": "Shipping cost (EGP)",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "range",
+      "id": "back_button_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Back button text size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Star icon size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 24,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Page title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "subtitle_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Subtitle size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "card_title_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Card title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "label_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Form label size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "input_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Input text size",
+      "default": 14
+    },
+    {
+      "type": "header",
+      "content": "Color Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color_start",
+      "label": "Background color (start)",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "background_color_mid",
+      "label": "Background color (middle)",
+      "default": "#0F2A1A"
+    },
+    {
+      "type": "color",
+      "id": "background_color_end",
+      "label": "Background color (end)",
+      "default": "#1A1A1A"
+    },
+    {
+      "type": "color",
+      "id": "back_button_color",
+      "label": "Back button color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star icon color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Page title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "label": "Card background color",
+      "default": "rgba(26, 26, 26, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "rgba(184, 134, 11, 0.2)"
+    },
+    {
+      "type": "color",
+      "id": "card_title_color",
+      "label": "Card title color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "label_color",
+      "label": "Form label color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "input_bg_color",
+      "label": "Input background color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "color",
+      "id": "input_border_color",
+      "label": "Input border color",
+      "default": "rgba(139, 139, 139, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "input_text_color",
+      "label": "Input text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "method_border_color",
+      "label": "Method option border color",
+      "default": "rgba(184, 134, 11, 0.5)"
+    },
+    {
+      "type": "color",
+      "id": "method_bg_color",
+      "label": "Method option background color",
+      "default": "rgba(184, 134, 11, 0.1)"
+    },
+    {
+      "type": "color",
+      "id": "method_icon_color",
+      "label": "Method icon color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "method_name_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Method name size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "method_name_color",
+      "label": "Method name color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "method_desc_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Method description size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "method_desc_color",
+      "label": "Method description color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "range",
+      "id": "method_price_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Method price size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "method_price_color",
+      "label": "Method price color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "header",
+      "content": "Order Summary Settings"
+    },
+    {
+      "type": "color",
+      "id": "summary_bg_color",
+      "label": "Summary background color",
+      "default": "rgba(26, 26, 26, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "summary_border_color",
+      "label": "Summary border color",
+      "default": "rgba(184, 134, 11, 0.2)"
+    },
+    {
+      "type": "range",
+      "id": "summary_title_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary title size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "summary_title_color",
+      "label": "Summary title color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "summary_product_name_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Product name size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "summary_product_name_color",
+      "label": "Product name color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "summary_product_option_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Product option size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "summary_product_option_color",
+      "label": "Product option color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "range",
+      "id": "summary_product_price_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Product price size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "summary_product_price_color",
+      "label": "Product price color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "summary_label_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary label size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "summary_label_color",
+      "label": "Summary label color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "range",
+      "id": "summary_value_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Summary value size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "summary_value_color",
+      "label": "Summary value color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "summary_shipping_note_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Shipping note size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "summary_shipping_note_color",
+      "label": "Shipping note color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "range",
+      "id": "summary_total_label_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Total label size",
+      "default": 16
+    },
+    {
+      "type": "color",
+      "id": "summary_total_label_color",
+      "label": "Total label color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "summary_total_value_size",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Total value size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "summary_total_value_color",
+      "label": "Total value color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "header",
+      "content": "Delivery Section Settings"
+    },
+    {
+      "type": "color",
+      "id": "delivery_bg_color",
+      "label": "Delivery background color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "range",
+      "id": "delivery_title_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Delivery title size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "delivery_title_color",
+      "label": "Delivery title color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "color",
+      "id": "delivery_icon_color",
+      "label": "Delivery icon color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "delivery_text_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Delivery text size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "delivery_text_color",
+      "label": "Delivery text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "range",
+      "id": "submit_button_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Submit button font size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "submit_button_padding_vertical",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Submit button vertical padding",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "submit_button_padding_horizontal",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Submit button horizontal padding",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "submit_button_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Submit button border radius",
+      "default": 4
+    },
+    {
+      "type": "color",
+      "id": "submit_button_bg_color",
+      "label": "Submit button background color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "submit_button_text_color",
+      "label": "Submit button text color",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "header",
+      "content": "Security Text Settings"
+    },
+    {
+      "type": "range",
+      "id": "security_text_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Security text size",
+      "default": 12
+    },
+    {
+      "type": "color",
+      "id": "security_text_color",
+      "label": "Security text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "security_icon_color",
+      "label": "Security icon color",
+      "default": "#B8860B"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Valgara Order Details"
+    }
+  ]
+}
+{% endschema %}
+

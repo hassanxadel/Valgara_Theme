@@ -1,0 +1,81 @@
+{
+  "sections": {
+    "main": {
+      "type": "valgara-about",
+      "settings": {
+        "side_margin_mobile": 16,
+        "side_margin_desktop": 48,
+        "background_color_start": "#0F2A1A",
+        "background_color_end": "#0A0A0A",
+        "title_size": 48,
+        "title_color": "#B8860B",
+        "brand_story": "In a world where identity is both armor and art, Valgara emerges as a symbol of bold elegance and fearless creativity. Born at the intersection of ancient soul and modern edge, Valgara is more than a brand—it's a movement that dares to redefine the extraordinary.",
+        "quote_size": 48,
+        "quote_color": "rgba(184, 134, 11, 0.2)",
+        "story_text_size": 18,
+        "story_text_color": "#8B8B8B",
+        "story_bg_color": "rgba(26, 26, 26, 0.3)",
+        "story_border_color": "rgba(184, 134, 11, 0.1)",
+        "card_bg_start": "rgba(26, 26, 26, 0.8)",
+        "card_bg_end": "rgba(42, 42, 42, 0.6)",
+        "card_border_color": "rgba(184, 134, 11, 0.2)",
+        "value_title_size": 20,
+        "value_title_color": "#B8860B",
+        "value_desc_size": 14,
+        "value_desc_color": "#8B8B8B",
+        "icon_placeholder_color": "#B8860B",
+        "tagline_bg_start": "rgba(26, 26, 26, 0.8)",
+        "tagline_bg_mid": "rgba(10, 10, 10, 0.6)",
+        "tagline_bg_end": "rgba(26, 26, 26, 0.8)",
+        "tagline_border_color": "#B8860B",
+        "tagline_title_size": 40,
+        "tagline_title_color": "#B8860B",
+        "tagline_subtitle_size": 18,
+        "tagline_subtitle_color": "#8B8B8B",
+        "tagline_subtitle": "For visionaries who don't follow trends—they set them.",
+        "tagline_tags_size": 14,
+        "tagline_tags_color": "rgba(184, 134, 11, 0.8)",
+        "tagline_tags": "BOLD • ELEGANT • FEARLESS",
+        "tagline_star_size": 40,
+        "tagline_star_color": "#B8860B",
+        "tagline_star_footer_size": 24,
+        "tagline_star_footer_color": "#B87333",
+        "star_color": "rgba(184, 134, 11, 0.3)",
+        "dot_color": "#B8860B",
+        "dot_color_alt": "#B87333"
+      },
+      "blocks": {
+        "value_1": {
+          "type": "value",
+          "settings": {
+            "title": "Visionary Direction",
+            "description": "Leading the way with innovative designs that challenge conventional fashion."
+          }
+        },
+        "value_2": {
+          "type": "value",
+          "settings": {
+            "title": "Bold Elegance",
+            "description": "Combining sophistication with fearless creativity in every piece."
+          }
+        },
+        "value_3": {
+          "type": "value",
+          "settings": {
+            "title": "Fearless Creativity",
+            "description": "Pushing boundaries and redefining what fashion can be."
+          }
+        }
+      },
+      "block_order": [
+        "value_1",
+        "value_2",
+        "value_3"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}
+

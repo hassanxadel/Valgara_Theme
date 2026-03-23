@@ -1,0 +1,991 @@
+{%- liquid
+  assign product = section.settings.product
+  if product == null
+    assign placeholder = true
+  endif
+-%}
+
+{% comment %}
+  Valgara Featured Product Section - Converted from React ProductDetail Component
+  Features:
+  - Product image gallery with thumbnails
+  - Product title with badges (NEW/BESTSELLER)
+  - Price display
+  - Features list
+  - Color selection
+  - Size selection with size chart
+  - Quantity selector
+  - Total price calculation
+  - Order button
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'valgara-product.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'valgara-product.css' | asset_url }}"></noscript>
+
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+
+<section class="valgara-product-section" style="background: linear-gradient(135deg, #0A0A0A 0%, #0F2A1A 50%, #1A1A1A 100%);">
+  <div class="valgara-product-container">
+    <!-- Back Button -->
+    <div class="valgara-product-back">
+      <a href="{{ routes.collections_url }}" class="valgara-product-back-button" style="font-size: {{ section.settings.back_button_size | default: 14 }}px;">
+        <svg class="valgara-product-back-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to Shop
+      </a>
+    </div>
+
+    <!-- Product Content -->
+    {%- unless placeholder -%}
+      <div class="valgara-product-content">
+        <div class="valgara-product-grid">
+          <!-- Product Images -->
+          <div class="valgara-product-images">
+            <!-- Main Product Image -->
+            <div class="valgara-product-main-image" style="max-width: {{ section.settings.main_image_max_width | default: 400 }}px;">
+              {%- if product.featured_image != blank -%}
+                <img
+                  id="valgara-product-main-img"
+                  src="{{ product.featured_image | image_url: width: 800 }}"
+                  alt="{{ product.title | escape }}"
+                  class="valgara-product-image"
+                  loading="eager"
+                  width="800"
+                  height="800"
+                >
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'valgara-product-image' }}
+              {%- endif -%}
+              
+              <!-- Image Counter Badge -->
+              {%- if product.images.size > 1 -%}
+                <div class="valgara-product-image-counter" style="font-size: {{ section.settings.image_counter_size | default: 12 }}px;">
+                  <span id="valgara-current-image">1</span> / <span id="valgara-total-images">{{ product.images.size }}</span>
+                </div>
+              {%- endif -%}
+            </div>
+            
+            <!-- Thumbnail Navigation -->
+            {%- if product.images.size > 1 -%}
+              <div class="valgara-product-thumbnails">
+                {%- for image in product.images -%}
+                  <button
+                    type="button"
+                    class="valgara-product-thumbnail {% if forloop.first %}valgara-product-thumbnail-active{% endif %}"
+                    data-image-index="{{ forloop.index0 }}"
+                    onclick="valgaraChangeImage({{ forloop.index0 }})"
+                    style="width: {{ section.settings.thumbnail_size | default: 64 }}px; height: {{ section.settings.thumbnail_size | default: 64 }}px;"
+                  >
+                    <img
+                      src="{{ image | image_url: width: 100 }}"
+                      alt="{{ product.title | escape }} - Thumbnail {{ forloop.index }}"
+                      loading="lazy"
+                      width="100"
+                      height="100"
+                    >
+                    <div class="valgara-product-thumbnail-indicator"></div>
+                  </button>
+                {%- endfor -%}
+              </div>
+            {%- endif -%}
+            </div>
+
+          <!-- Product Info -->
+          <div class="valgara-product-info">
+            {%- form 'product', product, id: 'valgara-product-form', class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+              <input type="hidden" name="id" id="valgara-variant-id" value="{{ product.selected_or_first_available_variant.id }}" class="product-variant-id">
+              <input type="hidden" name="quantity" id="valgara-quantity-input" value="1">
+              
+              <!-- Title and Badges -->
+              <div class="valgara-product-header">
+                <div class="valgara-product-title-wrapper">
+                  <h1 class="valgara-product-title" style="font-size: {{ section.settings.title_size | default: 24 }}px;">
+                    {{ product.title }}
+                  </h1>
+                  {%- liquid
+                    assign show_new = false
+                    assign show_bestseller = false
+                    if product.tags contains 'new' or product.tags contains 'New' or product.tags contains 'NEW'
+                      assign show_new = true
+                    elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller' or product.tags contains 'BESTSELLER' or product.tags contains 'best' or product.tags contains 'Best' or product.tags contains 'BEST'
+                      assign show_bestseller = true
+                    endif
+                  -%}
+                  
+                  {%- if show_new -%}
+                    <span class="valgara-product-badge valgara-product-badge-new">NEW</span>
+                  {%- endif -%}
+                  {%- if show_bestseller -%}
+                    <span class="valgara-product-badge valgara-product-badge-bestseller">
+                      <span class="valgara-product-badge-star">✦</span> BESTSELLER
+                    </span>
+                  {%- endif -%}
+                  </div>
+              <p class="valgara-product-price" style="font-size: {{ section.settings.price_size | default: 20 }}px;">
+                {{ product.price | money_without_currency | remove: '.00' }} EGP
+              </p>
+                    </div>
+
+              <!-- Features -->
+              <div class="valgara-product-features">
+                <h3 class="valgara-product-features-title" style="font-size: {{ section.settings.features_title_size | default: 16 }}px;">Features:</h3>
+                <ul class="valgara-product-features-list">
+                  {%- if product.description != blank -%}
+                    {%- assign description_text = product.description | strip_html | strip -%}
+                    {%- assign features = description_text | split: '\n' -%}
+                    {%- if features.size == 0 -%}
+                      {%- assign features = description_text | split: '<br>' -%}
+                  {%- endif -%}
+                    {%- if features.size == 0 -%}
+                      {%- assign features = description_text | split: '<br />' -%}
+                      {%- endif -%}
+                    {%- if features.size == 0 -%}
+                      {%- assign features = description_text | split: '.' -%}
+                      {%- endif -%}
+                    {%- for feature in features -%}
+                      {%- assign feature_clean = feature | strip -%}
+                      {%- if feature_clean != blank and feature_clean.size > 3 -%}
+                        <li class="valgara-product-feature-item" style="font-size: {{ section.settings.feature_item_size | default: 14 }}px;">
+                          <span class="valgara-product-feature-star">✦</span>
+                          {{ feature_clean }}
+                        </li>
+                  {%- endif -%}
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- comment -%} Show placeholder features if description is empty {%- endcomment -%}
+                    <li class="valgara-product-feature-item" style="font-size: {{ section.settings.feature_item_size | default: 14 }}px;">
+                      <span class="valgara-product-feature-star">✦</span>
+                      Premium quality materials
+                    </li>
+                    <li class="valgara-product-feature-item" style="font-size: {{ section.settings.feature_item_size | default: 14 }}px;">
+                      <span class="valgara-product-feature-star">✦</span>
+                      Comfortable fit
+                    </li>
+                    <li class="valgara-product-feature-item" style="font-size: {{ section.settings.feature_item_size | default: 14 }}px;">
+                      <span class="valgara-product-feature-star">✦</span>
+                      Signature design
+                    </li>
+                  {%- endif -%}
+                </ul>
+                    </div>
+
+              <!-- Color Selection -->
+              <div class="valgara-product-color">
+                <h3 class="valgara-product-color-title" style="font-size: {{ section.settings.color_title_size | default: 16 }}px;">Color:</h3>
+                <div class="valgara-product-color-options">
+                  {%- assign color_option = null -%}
+                  {%- if product.options_with_values.size > 0 -%}
+                    {%- for option in product.options_with_values -%}
+                      {%- assign option_lower = option.name | downcase | strip -%}
+                      {%- if option_lower == 'color' or option_lower == 'colour' or option_lower == 'colors' or option_lower == 'colours' -%}
+                        {%- assign color_option = option -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- comment -%} If no color option found, use first option as fallback {%- endcomment -%}
+                    {%- if color_option == null and product.options_with_values.size > 0 -%}
+                      {%- assign color_option = product.options_with_values.first -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                  
+                  {%- if color_option != null and color_option.values.size > 0 -%}
+                    {%- for value in color_option.values -%}
+                      {%- liquid
+                        assign color_hex = '#000000'
+                        assign value_lower = value | downcase | strip
+                        
+                        if value_lower == 'green' or value_lower contains 'green'
+                          assign color_hex = '#16a34a'
+                        elsif value_lower == 'black' or value_lower contains 'black'
+                          assign color_hex = '#000000'
+                        elsif value_lower == 'grey' or value_lower == 'gray' or value_lower contains 'grey' or value_lower contains 'gray'
+                          assign color_hex = '#6b7280'
+                        elsif value_lower == 'white' or value_lower contains 'white'
+                          assign color_hex = '#ffffff'
+                        elsif value_lower == 'blue' or value_lower contains 'blue'
+                          assign color_hex = '#3b82f6'
+                        elsif value_lower == 'red' or value_lower contains 'red'
+                          assign color_hex = '#ef4444'
+                        elsif value_lower == 'brown' or value_lower contains 'brown'
+                          assign color_hex = '#8b4513'
+                        elsif value_lower == 'beige' or value_lower contains 'beige'
+                          assign color_hex = '#f5f5dc'
+                        elsif value_lower == 'navy' or value_lower contains 'navy'
+                          assign color_hex = '#000080'
+                        elsif value_lower == 'pink' or value_lower contains 'pink'
+                          assign color_hex = '#ffc0cb'
+                        elsif value_lower == 'purple' or value_lower contains 'purple'
+                          assign color_hex = '#800080'
+                        elsif value_lower == 'orange' or value_lower contains 'orange'
+                          assign color_hex = '#ffa500'
+                        elsif value_lower == 'yellow' or value_lower contains 'yellow'
+                          assign color_hex = '#ffff00'
+                        endif
+                      -%}
+                      <button
+                        type="button"
+                        class="valgara-product-color-option {% if forloop.first %}valgara-product-color-option-active{% endif %}"
+                        data-color-value="{{ value }}"
+                        style="background-color: {{ color_hex }};"
+                        title="{{ value }}"
+                        onclick="valgaraSelectColor('{{ value }}')"
+                      >
+                        <div class="valgara-product-color-indicator"></div>
+                      </button>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </div>
+                <p class="valgara-product-color-selected" id="valgara-selected-color" style="font-size: {{ section.settings.color_selected_size | default: 12 }}px;"></p>
+              </div>
+
+              <!-- Size Selection -->
+              <div class="valgara-product-size">
+                <div class="valgara-product-size-header">
+                  <h3 class="valgara-product-size-title" style="font-size: {{ section.settings.size_title_size | default: 16 }}px;">Size:</h3>
+                  <button
+                    type="button"
+                    class="valgara-product-size-chart-button"
+                    onclick="valgaraToggleSizeChart()"
+                    style="font-size: {{ section.settings.size_chart_button_size | default: 12 }}px;"
+                  >
+                    <svg class="valgara-product-size-chart-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1h-4a1 1 0 01-1-1v-3z" />
+                    </svg>
+                    Size Chart
+                  </button>
+                    </div>
+                <div class="valgara-product-size-options">
+                  {%- assign size_option = null -%}
+                  {%- if product.options_with_values.size > 0 -%}
+                    {%- for option in product.options_with_values -%}
+                      {%- assign option_lower = option.name | downcase | strip -%}
+                      {%- if option_lower == 'size' or option_lower == 'sizes' -%}
+                        {%- assign size_option = option -%}
+                        {%- break -%}
+                      {%- endif -%}
+                    {%- endfor -%}
+                    {%- comment -%} If no size option found, use second option (usually size comes after color) {%- endcomment -%}
+                    {%- if size_option == null and product.options_with_values.size > 1 -%}
+                      {%- assign size_option = product.options_with_values[1] -%}
+                    {%- elsif size_option == null and product.options_with_values.size > 0 -%}
+                      {%- comment -%} If only one option exists and it's not size, check if it could be size {%- endcomment -%}
+                      {%- assign first_option = product.options_with_values.first -%}
+                      {%- assign first_option_lower = first_option.name | downcase | strip -%}
+                      {%- unless first_option_lower == 'color' or first_option_lower == 'colour' -%}
+                        {%- assign size_option = first_option -%}
+                      {%- endunless -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                  
+                  {%- if size_option != null and size_option.values.size > 0 -%}
+                    {%- for value in size_option.values -%}
+                      <button
+                        type="button"
+                        class="valgara-product-size-option {% if forloop.first %}valgara-product-size-option-active{% endif %}"
+                        data-size-value="{{ value }}"
+                        onclick="valgaraSelectSize('{{ value }}')"
+                        style="font-size: {{ section.settings.size_box_font_size | default: 14 }}px; padding: {{ section.settings.size_box_padding_vertical | default: 4 }}px {{ section.settings.size_box_padding_horizontal | default: 8 }}px; border-radius: {{ section.settings.size_box_border_radius | default: 0 }}px;"
+                      >
+                        {{ value }}
+                      </button>
+                    {%- endfor -%}
+                  {%- endif -%}
+                </div>
+              </div>
+
+              <!-- Quantity -->
+              <div class="valgara-product-quantity">
+                <h3 class="valgara-product-quantity-title" style="font-size: {{ section.settings.quantity_title_size | default: 16 }}px;">Quantity:</h3>
+                <div class="valgara-product-quantity-controls">
+                  <button
+                    type="button"
+                    class="valgara-product-quantity-button"
+                    onclick="valgaraChangeQuantity(-1)"
+                    style="font-size: {{ section.settings.quantity_button_size | default: 16 }}px;"
+                  >
+                    -
+                  </button>
+                  <span class="valgara-product-quantity-value" id="valgara-quantity" style="font-size: {{ section.settings.quantity_value_size | default: 16 }}px;">1</span>
+                  <button
+                    type="button"
+                    class="valgara-product-quantity-button"
+                    onclick="valgaraChangeQuantity(1)"
+                    style="font-size: {{ section.settings.quantity_button_size | default: 16 }}px;"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <!-- Total Price and Order Button -->
+              <div class="valgara-product-total">
+                <div class="valgara-product-total-row">
+                  <span class="valgara-product-total-label" style="font-size: {{ section.settings.total_label_size | default: 16 }}px;">Total:</span>
+                <span class="valgara-product-total-price" id="valgara-total-price" style="font-size: {{ section.settings.total_price_size | default: 18 }}px;">
+                  {{ product.price | money_without_currency | remove: '.00' }} EGP
+                        </span>
+                    </div>
+                <button
+                  type="submit"
+                  class="valgara-product-order-button"
+                  style="font-size: {{ section.settings.button_font_size | default: 16 }}px; padding: {{ section.settings.button_padding_vertical | default: 8 }}px {{ section.settings.button_padding_horizontal | default: 16 }}px; border-radius: {{ section.settings.button_border_radius | default: 4 }}px;"
+                >
+                  <svg class="valgara-product-order-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                  ORDER NOW
+                </button>
+        </div>
+            {%- endform -%}
+      </div>
+        </div>
+      </div>
+    {%- else -%}
+      <div class="valgara-product-placeholder">
+        <p>{{ 'onboarding.product_title' | t }}</p>
+      </div>
+    {%- endunless -%}
+    </div>
+  </section>
+
+<!-- Size Chart Modal -->
+<div id="valgara-size-chart-modal" class="valgara-size-chart-modal">
+  <div class="valgara-size-chart-overlay" onclick="valgaraToggleSizeChart()"></div>
+  <div class="valgara-size-chart-content">
+    <div class="valgara-size-chart-header">
+      <h3 class="valgara-size-chart-title">Size Chart (cm)</h3>
+      <button type="button" class="valgara-size-chart-close" onclick="valgaraToggleSizeChart()">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="valgara-size-chart-table-wrapper">
+      <table class="valgara-size-chart-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest</th>
+            <th>Length</th>
+            <th>Shoulder</th>
+          </tr>
+        </thead>
+        <tbody>
+          {%- assign sizes = 'XS,S,M,L,XL,XXL' | split: ',' -%}
+          {%- for size in sizes -%}
+  {%- liquid
+              assign size_key = size | downcase
+              assign chest_key = 'size_' | append: size_key | append: '_chest'
+              assign length_key = 'size_' | append: size_key | append: '_length'
+              assign shoulder_key = 'size_' | append: size_key | append: '_shoulder'
+              
+              case size
+                when 'XS'
+                  assign default_chest = 88
+                  assign default_length = 66
+                  assign default_shoulder = 42
+                when 'S'
+                  assign default_chest = 92
+                  assign default_length = 68
+                  assign default_shoulder = 44
+                when 'M'
+                  assign default_chest = 96
+                  assign default_length = 70
+                  assign default_shoulder = 46
+                when 'L'
+                  assign default_chest = 100
+                  assign default_length = 72
+                  assign default_shoulder = 48
+                when 'XL'
+                  assign default_chest = 104
+                  assign default_length = 74
+                  assign default_shoulder = 50
+                when 'XXL'
+                  assign default_chest = 108
+                  assign default_length = 76
+                  assign default_shoulder = 52
+              endcase
+            -%}
+            <tr>
+              <td class="valgara-size-chart-size">{{ size }}</td>
+              <td>{{ section.settings[chest_key] | default: default_chest }}</td>
+              <td>{{ section.settings[length_key] | default: default_length }}</td>
+              <td>{{ section.settings[shoulder_key] | default: default_shoulder }}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  {%- unless placeholder -%}
+  // Image Navigation
+  const valgaraProductImages = [
+    {%- for image in product.images -%}
+      '{{ image | image_url: width: 800 }}'{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ];
+  
+  function valgaraChangeImage(index) {
+    const mainImg = document.getElementById('valgara-product-main-img');
+    const currentCounter = document.getElementById('valgara-current-image');
+    const thumbnails = document.querySelectorAll('.valgara-product-thumbnail');
+    
+    if (mainImg && valgaraProductImages[index]) {
+      mainImg.src = valgaraProductImages[index];
+      if (currentCounter) currentCounter.textContent = index + 1;
+      
+      thumbnails.forEach((thumb, i) => {
+        if (i === index) {
+          thumb.classList.add('valgara-product-thumbnail-active');
+        } else {
+          thumb.classList.remove('valgara-product-thumbnail-active');
+        }
+      });
+    }
+  }
+  
+  // Color Selection
+  function valgaraSelectColor(colorValue) {
+    const colorOptions = document.querySelectorAll('.valgara-product-color-option');
+    const selectedColorText = document.getElementById('valgara-selected-color');
+    
+    colorOptions.forEach(option => {
+      if (option.dataset.colorValue === colorValue) {
+        option.classList.add('valgara-product-color-option-active');
+      } else {
+        option.classList.remove('valgara-product-color-option-active');
+      }
+    });
+    
+    if (selectedColorText) {
+      selectedColorText.textContent = 'Selected: ' + colorValue.charAt(0).toUpperCase() + colorValue.slice(1);
+    }
+    
+    // Update variant if needed
+    valgaraUpdateVariant();
+  }
+  
+  // Size Selection
+  function valgaraSelectSize(sizeValue) {
+    const sizeOptions = document.querySelectorAll('.valgara-product-size-option');
+    
+    sizeOptions.forEach(option => {
+      if (option.dataset.sizeValue === sizeValue) {
+        option.classList.add('valgara-product-size-option-active');
+      } else {
+        option.classList.remove('valgara-product-size-option-active');
+      }
+    });
+    
+    // Update variant if needed
+    valgaraUpdateVariant();
+  }
+  
+  // Quantity Control
+  function valgaraChangeQuantity(change) {
+    const quantityEl = document.getElementById('valgara-quantity');
+    const quantityInput = document.getElementById('valgara-quantity-input');
+    const currentQty = parseInt(quantityEl.textContent) || 1;
+    const newQty = Math.max(1, currentQty + change);
+    quantityEl.textContent = newQty;
+    if (quantityInput) quantityInput.value = newQty;
+    valgaraUpdateTotal();
+  }
+  
+  // Update Total Price
+  function valgaraUpdateTotal() {
+    const quantity = parseInt(document.getElementById('valgara-quantity').textContent) || 1;
+    const variantIdInput = document.getElementById('valgara-variant-id');
+    const variants = {{ product.variants | json }};
+    
+    let price = {{ product.price }};
+    if (variantIdInput && variants) {
+      const selectedVariant = variants.find(v => v.id == variantIdInput.value);
+      if (selectedVariant) {
+        price = selectedVariant.price;
+      }
+    }
+    
+    const total = price * quantity;
+    const totalEl = document.getElementById('valgara-total-price');
+    if (totalEl) {
+      // Format as number with EGP
+      const formattedPrice = (total / 100).toFixed(0);
+      totalEl.textContent = formattedPrice + ' EGP';
+    }
+  }
+  
+  // Update Variant
+  function valgaraUpdateVariant() {
+    const form = document.getElementById('valgara-product-form');
+    if (!form) return;
+    
+    const selectedColor = document.querySelector('.valgara-product-color-option-active')?.dataset.colorValue;
+    const selectedSize = document.querySelector('.valgara-product-size-option-active')?.dataset.sizeValue;
+    
+    // Find matching variant
+    const variants = {{ product.variants | json }};
+    const variantIdInput = document.getElementById('valgara-variant-id');
+    
+    if (variants && variantIdInput) {
+      const matchingVariant = variants.find(v => {
+        const colorMatch = !selectedColor || v.option1 === selectedColor || v.option2 === selectedColor || v.option3 === selectedColor;
+        const sizeMatch = !selectedSize || v.option1 === selectedSize || v.option2 === selectedSize || v.option3 === selectedSize;
+        return colorMatch && sizeMatch;
+      });
+      
+      if (matchingVariant) {
+        variantIdInput.value = matchingVariant.id;
+        valgaraUpdateTotal();
+      }
+    }
+  }
+  {%- endunless -%}
+  
+  // Size Chart Toggle
+  function valgaraToggleSizeChart() {
+    const modal = document.getElementById('valgara-size-chart-modal');
+    if (modal) {
+      modal.classList.toggle('valgara-size-chart-modal-open');
+    }
+  }
+  
+  // Initialize
+  document.addEventListener('DOMContentLoaded', function() {
+    {%- unless placeholder -%}
+    valgaraUpdateTotal();
+    // Set initial selected color text
+    const firstColor = document.querySelector('.valgara-product-color-option-active');
+    if (firstColor) {
+      const colorValue = firstColor.dataset.colorValue;
+      const selectedColorText = document.getElementById('valgara-selected-color');
+      if (selectedColorText && colorValue) {
+        selectedColorText.textContent = 'Selected: ' + colorValue.charAt(0).toUpperCase() + colorValue.slice(1);
+      }
+    }
+    {%- endunless -%}
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Valgara Featured Product",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Product"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 16,
+      "max": 48,
+      "step": 2,
+      "unit": "px",
+      "label": "Product title size",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "price_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Price size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "features_title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Features title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "feature_item_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Feature item size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "color_title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Color title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "color_selected_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Selected color text size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "size_title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Size title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "quantity_title_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Quantity title size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "quantity_button_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Quantity button size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "quantity_value_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Quantity value size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "total_label_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Total label size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "total_price_size",
+      "min": 14,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Total price size",
+      "default": 18
+    },
+    {
+      "type": "header",
+      "content": "Image Settings"
+    },
+    {
+      "type": "range",
+      "id": "main_image_max_width",
+      "min": 300,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Main product image max width",
+      "default": 400
+    },
+    {
+      "type": "range",
+      "id": "thumbnail_size",
+      "min": 48,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Thumbnail image size",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "image_counter_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Image counter badge size",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Size Box Settings"
+    },
+    {
+      "type": "range",
+      "id": "size_box_font_size",
+      "min": 10,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Size box font size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "size_box_padding_vertical",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "unit": "px",
+      "label": "Size box vertical padding",
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "size_box_padding_horizontal",
+      "min": 4,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Size box horizontal padding",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "size_box_border_radius",
+      "min": 0,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Size box border radius",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "size_chart_button_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Size chart button text size",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Button Settings"
+    },
+    {
+      "type": "range",
+      "id": "button_font_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Button font size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_padding_vertical",
+      "min": 8,
+      "max": 20,
+      "step": 2,
+      "unit": "px",
+      "label": "Button vertical padding",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "button_padding_horizontal",
+      "min": 12,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "label": "Button horizontal padding",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "button_border_radius",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Order button border radius",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Size Chart Settings"
+    },
+    {
+      "type": "paragraph",
+      "content": "Configure size chart measurements (in cm)"
+    },
+    {
+      "type": "header",
+      "content": "XS Size"
+    },
+    {
+      "type": "number",
+      "id": "size_xs_chest",
+      "label": "XS Chest (cm)",
+      "default": 88
+    },
+    {
+      "type": "number",
+      "id": "size_xs_length",
+      "label": "XS Length (cm)",
+      "default": 66
+    },
+    {
+      "type": "number",
+      "id": "size_xs_shoulder",
+      "label": "XS Shoulder (cm)",
+      "default": 42
+    },
+    {
+      "type": "header",
+      "content": "S Size"
+    },
+    {
+      "type": "number",
+      "id": "size_s_chest",
+      "label": "S Chest (cm)",
+      "default": 92
+    },
+    {
+      "type": "number",
+      "id": "size_s_length",
+      "label": "S Length (cm)",
+      "default": 68
+    },
+    {
+      "type": "number",
+      "id": "size_s_shoulder",
+      "label": "S Shoulder (cm)",
+      "default": 44
+    },
+    {
+      "type": "header",
+      "content": "M Size"
+    },
+    {
+      "type": "number",
+      "id": "size_m_chest",
+      "label": "M Chest (cm)",
+      "default": 96
+    },
+    {
+      "type": "number",
+      "id": "size_m_length",
+      "label": "M Length (cm)",
+      "default": 70
+    },
+    {
+      "type": "number",
+      "id": "size_m_shoulder",
+      "label": "M Shoulder (cm)",
+      "default": 46
+    },
+    {
+      "type": "header",
+      "content": "L Size"
+    },
+    {
+      "type": "number",
+      "id": "size_l_chest",
+      "label": "L Chest (cm)",
+      "default": 100
+    },
+    {
+      "type": "number",
+      "id": "size_l_length",
+      "label": "L Length (cm)",
+      "default": 72
+    },
+    {
+      "type": "number",
+      "id": "size_l_shoulder",
+      "label": "L Shoulder (cm)",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "XL Size"
+    },
+    {
+      "type": "number",
+      "id": "size_xl_chest",
+      "label": "XL Chest (cm)",
+      "default": 104
+    },
+    {
+      "type": "number",
+      "id": "size_xl_length",
+      "label": "XL Length (cm)",
+      "default": 74
+    },
+    {
+      "type": "number",
+      "id": "size_xl_shoulder",
+      "label": "XL Shoulder (cm)",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "XXL Size"
+    },
+    {
+      "type": "number",
+      "id": "size_xxl_chest",
+      "label": "XXL Chest (cm)",
+      "default": 108
+    },
+    {
+      "type": "number",
+      "id": "size_xxl_length",
+      "label": "XXL Length (cm)",
+      "default": 76
+    },
+    {
+      "type": "number",
+      "id": "size_xxl_shoulder",
+      "label": "XXL Shoulder (cm)",
+      "default": 52
+    }
+  ],
+  "presets": [
+    {
+      "name": "Valgara Featured Product"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,304 @@
+{% comment %}
+  Valgara Collection Products Section - Converted from React Products/Hoodies/Sets Pages
+  Features:
+  - Section header with star decorations and collection title
+  - Product cards grid matching React ProductCard design
+  - Responsive layout: 2 columns mobile, flexible desktop
+  - Badge support (NEW/BEST)
+  - Hover effects and animations
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'valgara-product-grid.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'valgara-product-grid.css' | asset_url }}"></noscript>
+
+<section class="valgara-product-grid-section" style="background: linear-gradient(135deg, #0A0A0A 0%, #0F2A1A 50%, #1A1A1A 100%); --mobile-margin: {{ section.settings.side_margin_mobile | default: 16 }}px; --desktop-margin: {{ section.settings.side_margin_desktop | default: 48 }}px;">
+  <div class="valgara-product-grid-container">
+    <div class="valgara-product-grid-content">
+      {%- if collection != blank -%}
+        <!-- Section Header -->
+        <div class="valgara-product-grid-header">
+          <div class="valgara-product-grid-title-wrapper">
+            <span class="valgara-product-grid-star" style="font-size: {{ section.settings.star_size | default: 20 }}px;">✦</span>
+            <h2 class="valgara-product-grid-title" style="font-size: {{ section.settings.title_size | default: 32 }}px;">
+              {{ collection.title | upcase }} COLLECTION
+            </h2>
+            <span class="valgara-product-grid-star" style="font-size: {{ section.settings.star_size | default: 20 }}px;">✦</span>
+          </div>
+          <p class="valgara-product-grid-description" style="font-size: {{ section.settings.description_size | default: 16 }}px;">
+            {{ section.settings.description | default: collection.description | default: 'Discover our collection of premium products that embody the Valgara spirit.' }}
+          </p>
+        </div>
+
+        <!-- Products Grid -->
+        {%- if collection.products.size > 0 -%}
+          <div class="valgara-product-grid-wrapper">
+            <div class="valgara-product-grid">
+              {%- for product in collection.products -%}
+                <div class="valgara-product-card-wrapper" style="max-width: {{ section.settings.card_max_width | default: 280 }}px;">
+                  <a href="{{ product.url }}" class="valgara-product-card group">
+                    <div class="valgara-product-card-inner">
+                      <!-- Image Section -->
+                      <div class="valgara-product-card-image-section">
+                        <!-- Badge (Left side for NEW/BEST) -->
+                        {%- liquid
+                          assign show_badge = false
+                          assign badge_text = ''
+                          if product.tags contains 'new' or product.tags contains 'New' or product.tags contains 'NEW'
+                            assign show_badge = true
+                            assign badge_text = 'NEW'
+                          elsif product.tags contains 'bestseller' or product.tags contains 'Bestseller' or product.tags contains 'BESTSELLER' or product.tags contains 'best' or product.tags contains 'Best' or product.tags contains 'BEST'
+                            assign show_badge = true
+                            assign badge_text = 'BEST'
+                          endif
+                        -%}
+                        
+                        {%- if show_badge -%}
+                          <div class="valgara-product-card-badge valgara-product-card-badge-left">
+                            <span class="valgara-product-card-badge-text">
+                              {{ badge_text }}
+                            </span>
+                          </div>
+                        {%- endif -%}
+                        
+                        <!-- Sale Badge (Right side) -->
+                        {%- liquid
+                          assign product_on_sale = false
+                          assign compare_at_price = product.compare_at_price
+                          assign product_price = product.price
+                          assign first_variant = product.selected_or_first_available_variant
+                          if first_variant.compare_at_price > first_variant.price
+                            assign compare_at_price = first_variant.compare_at_price
+                            assign product_price = first_variant.price
+                            assign product_on_sale = true
+                          elsif compare_at_price > product_price
+                            assign product_on_sale = true
+                          endif
+                        -%}
+                        
+                        {%- if product_on_sale -%}
+                          <div class="valgara-product-card-badge valgara-product-card-badge-right valgara-product-card-badge-sale">
+                            <span class="valgara-product-card-badge-text">
+                              SALE
+                            </span>
+                          </div>
+                        {%- endif -%}
+                        
+                        <!-- Product Image -->
+                        <div class="valgara-product-card-image-container">
+                          {%- if product.featured_image != blank -%}
+                            <img
+                              src="{{ product.featured_image | image_url: width: 600 }}"
+                              alt="{{ product.title | escape }}"
+                              class="valgara-product-card-image"
+                              loading="{% if forloop.index <= 2 %}eager{% else %}lazy{% endif %}"
+                              width="600"
+                              height="600"
+                            >
+                          {%- else -%}
+                            {{ 'product-1' | placeholder_svg_tag: 'valgara-product-card-image' }}
+                          {%- endif -%}
+                          <!-- Gradient Overlay -->
+                          <div class="valgara-product-card-image-overlay"></div>
+                        </div>
+                      </div>
+                      
+                      <!-- Product Info Section -->
+                      <div class="valgara-product-card-info">
+                        <div class="valgara-product-card-info-inner">
+                          <div class="valgara-product-card-title-price">
+                            <div class="valgara-product-card-text-content">
+                              <h3 class="valgara-product-card-title" style="font-size: {{ section.settings.product_title_size | default: 14 }}px;">
+                                {{ product.title }}
+                              </h3>
+                              <div class="valgara-product-card-price-wrapper" style="font-size: {{ section.settings.product_price_size | default: 14 }}px;">
+                                {%- if product_on_sale -%}
+                                  <div class="valgara-product-card-price-container">
+                                    <span class="valgara-product-card-price-compare" style="font-size: {{ section.settings.product_price_size | default: 14 | times: 0.85 }}px; color: {{ section.settings.compare_price_color | default: '#8B8B8B' }};">
+                                      {{ compare_at_price | money }}
+                                    </span>
+                                    <span class="valgara-product-card-price" style="color: {{ section.settings.sale_price_color | default: '#B8860B' }};">
+                                      {{ product_price | money }}
+                                    </span>
+                                  </div>
+                                {%- else -%}
+                                  <p class="valgara-product-card-price" style="color: {{ section.settings.product_price_color | default: '#B8860B' }};">
+                                    {{ product_price | money }}
+                                  </p>
+                                {%- endif -%}
+                              </div>
+                            </div>
+                            
+                            <!-- View Arrow -->
+                            <div class="valgara-product-card-arrow">
+                              <div class="valgara-product-card-arrow-circle">
+                                <svg class="valgara-product-card-arrow-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                                </svg>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Hover Glow Effect -->
+                      <div class="valgara-product-card-glow"></div>
+                    </div>
+                  </a>
+                </div>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- else -%}
+          <div class="valgara-product-grid-empty">
+            <p class="valgara-product-grid-empty-text">
+              {{ 'sections.collection_template.empty' | t }}
+            </p>
+          </div>
+        {%- endif -%}
+      {%- else -%}
+        <div class="valgara-product-grid-empty">
+          <p class="valgara-product-grid-empty-text">
+            Please select a collection in the theme editor
+          </p>
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Valgara Products",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Content Settings"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Collection description",
+      "info": "Leave empty to use collection description"
+    },
+    {
+      "type": "header",
+      "content": "Typography Settings"
+    },
+    {
+      "type": "range",
+      "id": "star_size",
+      "min": 12,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Star decoration size",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 20,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "label": "Collection title size",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "product_title_size",
+      "min": 10,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Product title size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "product_price_size",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Product price size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "product_price_color",
+      "label": "Product price color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "sale_price_color",
+      "label": "Sale price color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "compare_price_color",
+      "label": "Compare at price color (strikethrough)",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "header",
+      "content": "Card Size Settings"
+    },
+    {
+      "type": "range",
+      "id": "card_max_width",
+      "min": 200,
+      "max": 400,
+      "step": 10,
+      "unit": "px",
+      "label": "Product card max width (desktop)",
+      "default": 280,
+      "info": "Maximum width of product cards on desktop"
+    },
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "side_margin_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (mobile)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "side_margin_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (desktop)",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Valgara Products"
+    }
+  ]
+}
+{% endschema %}
+

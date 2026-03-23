@@ -1,0 +1,497 @@
+/* Valgara Product Grid Section Styles - Converted from React Products/Hoodies/Sets Pages */
+
+.valgara-product-grid-section {
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  padding-left: var(--mobile-margin, 16px);
+  padding-right: var(--mobile-margin, 16px);
+  background: linear-gradient(135deg, #0A0A0A 0%, #0F2A1A 50%, #1A1A1A 100%);
+  min-height: 100vh;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-grid-section {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-grid-section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+    padding-left: var(--desktop-margin, 48px);
+    padding-right: var(--desktop-margin, 48px);
+  }
+}
+
+.valgara-product-grid-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.valgara-product-grid-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Section Header */
+.valgara-product-grid-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-grid-header {
+    margin-bottom: 2rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-grid-header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+.valgara-product-grid-title-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  padding: 0 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-grid-title-wrapper {
+    margin-bottom: 1rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-grid-title-wrapper {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.valgara-product-grid-star {
+  color: #B8860B;
+  margin: 0 0.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-grid-star {
+    margin: 0 0.75rem;
+  }
+}
+
+.valgara-product-grid-title {
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  margin: 0;
+}
+
+.valgara-product-grid-description {
+  color: #8B8B8B;
+  max-width: 42rem;
+  margin: 0 auto;
+  line-height: 1.75;
+  padding: 0 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-grid-description {
+    max-width: 32rem;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-product-grid-description {
+    max-width: 42rem;
+  }
+}
+
+/* Products Grid */
+.valgara-product-grid-wrapper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.valgara-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem;
+  width: 100%;
+  max-width: 1400px;
+  padding: 0 0.25rem;
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-grid {
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-grid {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+}
+
+.valgara-product-card-wrapper {
+  width: 100%;
+  padding: 0.125rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-card-wrapper {
+    padding: 0.5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-card-wrapper {
+    flex: 0 0 auto;
+    min-width: 0;
+    padding: 0.5rem;
+  }
+}
+
+/* Product Card */
+.valgara-product-card {
+  display: block;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.valgara-product-card-inner {
+  background-color: #1a1a1a;
+  border: 2px solid rgba(184, 134, 11, 0.6);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.5s ease;
+  position: relative;
+}
+
+.valgara-product-card:hover .valgara-product-card-inner {
+  border-color: #B8860B;
+  box-shadow: 0 10px 15px -3px rgba(184, 134, 11, 0.3), 0 4px 6px -2px rgba(184, 134, 11, 0.1);
+  transform: scale(1.01);
+}
+
+/* Image Section */
+.valgara-product-card-image-section {
+  position: relative;
+  flex: 3;
+}
+
+.valgara-product-card-badge {
+  position: absolute;
+  z-index: 20;
+}
+
+.valgara-product-card-badge-left {
+  top: 0.5rem;
+  left: 0.5rem;
+}
+
+.valgara-product-card-badge-right {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-card-badge-left {
+    top: 0.5rem;
+    left: 0.5rem;
+  }
+  
+  .valgara-product-card-badge-right {
+    top: 0.5rem;
+    right: 0.5rem;
+  }
+}
+
+.valgara-product-card-badge-text {
+  background-color: #B8860B;
+  color: #0A0A0A;
+  padding: 0.125rem 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  border-radius: 9999px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  display: inline-block;
+}
+
+.valgara-product-card-badge-sale .valgara-product-card-badge-text {
+  background-color: #B8860B;
+  color: #0A0A0A;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-card-badge-text {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+  }
+}
+
+.valgara-product-card-image-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  overflow: hidden;
+  border-radius: 0.5rem 0.5rem 0 0;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-card-image-container {
+    min-height: 280px;
+  }
+}
+
+@media screen and (min-width: 768px) {
+  .valgara-product-card-image-container {
+    min-height: 300px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-card-image-container {
+    min-height: 100px;
+  }
+}
+
+@media screen and (min-width: 1280px) {
+  .valgara-product-card-image-container {
+    min-height: 110px;
+  }
+}
+
+.valgara-product-card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease-out;
+}
+
+.valgara-product-card:hover .valgara-product-card-image {
+  transform: scale(1.03);
+}
+
+.valgara-product-card-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.2), transparent);
+}
+
+/* Product Info Section */
+.valgara-product-card-info {
+  padding: 0.5rem;
+  background-color: #1a1a1a;
+  border-top: 1px solid rgba(184, 134, 11, 0.3);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 70px;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-card-info {
+    padding: 0.75rem;
+    min-height: 80px;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-card-info {
+    padding: 0.5rem;
+    min-height: 60px;
+  }
+}
+
+.valgara-product-card-info-inner {
+  width: 100%;
+}
+
+.valgara-product-card-title-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.valgara-product-card-text-content {
+  flex: 1;
+  margin-right: 0.5rem;
+}
+
+.valgara-product-card-title {
+  color: #FFFFFF;
+  font-weight: 500;
+  line-height: 1.25;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+.valgara-product-card:hover .valgara-product-card-title {
+  color: #B8860B;
+}
+
+.valgara-product-card-price-wrapper {
+  margin-top: 0.125rem;
+}
+
+.valgara-product-card-price {
+  color: #B8860B;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.valgara-product-card-price-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.valgara-product-card-price-compare {
+  text-decoration: line-through;
+  opacity: 0.7;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.valgara-product-card-price-container .valgara-product-card-price {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+/* View Arrow */
+.valgara-product-card-arrow {
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+  flex-shrink: 0;
+}
+
+.valgara-product-card:hover .valgara-product-card-arrow {
+  opacity: 1;
+}
+
+.valgara-product-card-arrow-circle {
+  width: 1.5rem;
+  height: 1.5rem;
+  background-color: rgba(184, 134, 11, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(184, 134, 11, 0.4);
+  transition: background-color 0.3s ease;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-card-arrow-circle {
+    width: 2rem;
+    height: 2rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-card-arrow-circle {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+.valgara-product-card:hover .valgara-product-card-arrow-circle {
+  background-color: rgba(184, 134, 11, 0.3);
+}
+
+.valgara-product-card-arrow-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  color: #B8860B;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-product-card-arrow-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-product-card-arrow-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Hover Glow Effect */
+.valgara-product-card-glow {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(184, 134, 11, 0.03), transparent, transparent);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  border-radius: 0.5rem;
+  pointer-events: none;
+}
+
+.valgara-product-card:hover .valgara-product-card-glow {
+  opacity: 1;
+}
+
+/* Empty State */
+.valgara-product-grid-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.valgara-product-grid-empty-text {
+  color: #8B8B8B;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .valgara-product-card-inner,
+  .valgara-product-card-image,
+  .valgara-product-card-title,
+  .valgara-product-card-arrow {
+    transition: none;
+  }
+  
+  .valgara-product-card:hover .valgara-product-card-inner {
+    transform: none;
+  }
+  
+  .valgara-product-card:hover .valgara-product-card-image {
+    transform: none;
+  }
+}
+

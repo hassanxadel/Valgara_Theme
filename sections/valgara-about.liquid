@@ -1,0 +1,497 @@
+{% comment %}
+  Valgara About Section - Converted from React AboutSection Component
+  Features:
+  - Dark green gradient background
+  - "ABOUT VALGARA" heading with decorative lines
+  - Brand story text box with quotation marks
+  - Three value cards with icons (Visionary Direction, Bold Elegance, Fearless Creativity)
+  - Large tagline banner with "NOT MADE TO BLEND IN"
+  - Yellow/gold accents matching React design
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'valgara-about.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'valgara-about.css' | asset_url }}"></noscript>
+
+<section class="valgara-about-section" style="background: linear-gradient(135deg, {{ section.settings.background_color_start | default: '#0F2A1A' }} 0%, {{ section.settings.background_color_end | default: '#0A0A0A' }} 100%); --mobile-margin: {{ section.settings.side_margin_mobile | default: 16 }}px; --desktop-margin: {{ section.settings.side_margin_desktop | default: 48 }}px;">
+  <div class="valgara-about-container">
+    <!-- Section Header -->
+    <div class="valgara-about-header">
+      <div class="valgara-about-decorative-line"></div>
+      <h2 class="valgara-about-title" style="font-size: {{ section.settings.title_size | default: 48 }}px; color: {{ section.settings.title_color | default: '#B8860B' }};">
+        ABOUT VALGARA
+      </h2>
+      <div class="valgara-about-decorative-line"></div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="valgara-about-content">
+      <!-- Brand Story -->
+      <div class="valgara-about-story">
+        <div class="valgara-about-quote valgara-about-quote-left" style="font-size: {{ section.settings.quote_size | default: 48 }}px; color: {{ section.settings.quote_color | default: 'rgba(184, 134, 11, 0.2)' }};">"</div>
+        <div class="valgara-about-story-box" style="background-color: {{ section.settings.story_bg_color | default: 'rgba(26, 26, 26, 0.3)' }}; border-color: {{ section.settings.story_border_color | default: 'rgba(184, 134, 11, 0.1)' }};">
+          <p class="valgara-about-story-text" style="font-size: {{ section.settings.story_text_size | default: 18 }}px; color: {{ section.settings.story_text_color | default: '#8B8B8B' }};">
+            {{ section.settings.brand_story | default: "In a world where identity is both armor and art, Valgara emerges as a symbol of bold elegance and fearless creativity. Born at the intersection of ancient soul and modern edge, Valgara is more than a brand—it's a movement that dares to redefine the extraordinary." }}
+          </p>
+        </div>
+        <div class="valgara-about-quote valgara-about-quote-right" style="font-size: {{ section.settings.quote_size | default: 48 }}px; color: {{ section.settings.quote_color | default: 'rgba(184, 134, 11, 0.2)' }};">"</div>
+      </div>
+
+      <!-- Brand Values -->
+      <div class="valgara-about-values">
+        {%- for block in section.blocks -%}
+          <div class="valgara-about-value-card" style="background: linear-gradient(135deg, {{ section.settings.card_bg_start | default: 'rgba(26, 26, 26, 0.8)' }} 0%, {{ section.settings.card_bg_end | default: 'rgba(42, 42, 42, 0.6)' }} 100%); border-color: {{ section.settings.card_border_color | default: 'rgba(184, 134, 11, 0.2)' }};">
+            <div class="valgara-about-value-icon">
+              {%- if block.settings.icon_image != blank -%}
+                <img
+                  src="{{ block.settings.icon_image | image_url: width: 64 }}"
+                  alt="{{ block.settings.title | escape }}"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                  style="filter: brightness(0) saturate(100%) invert(65%) sepia(75%) saturate(800%) hue-rotate(5deg) brightness(115%) contrast(100%);"
+                >
+              {%- else -%}
+                <div class="valgara-about-value-icon-placeholder" style="width: 64px; height: 64px; background-color: {{ section.settings.icon_placeholder_color | default: '#B8860B' }}; opacity: 0.3; border-radius: 50%;"></div>
+              {%- endif -%}
+            </div>
+            <h3 class="valgara-about-value-title" style="font-size: {{ section.settings.value_title_size | default: 20 }}px; color: {{ section.settings.value_title_color | default: '#B8860B' }};">
+              {{ block.settings.title | default: 'Value Title' }}
+            </h3>
+            <p class="valgara-about-value-description" style="font-size: {{ section.settings.value_desc_size | default: 14 }}px; color: {{ section.settings.value_desc_color | default: '#8B8B8B' }};">
+              {{ block.settings.description | default: 'Value description text here.' }}
+            </p>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <!-- Tagline Banner -->
+      <div class="valgara-about-tagline">
+        <div class="valgara-about-tagline-banner" style="background: linear-gradient(135deg, {{ section.settings.tagline_bg_start | default: 'rgba(26, 26, 26, 0.8)' }} 0%, {{ section.settings.tagline_bg_mid | default: 'rgba(10, 10, 10, 0.6)' }} 50%, {{ section.settings.tagline_bg_end | default: 'rgba(26, 26, 26, 0.8)' }} 100%); border-color: {{ section.settings.tagline_border_color | default: '#B8860B' }};">
+          <!-- Corner Decorations -->
+          <div class="valgara-about-tagline-corner valgara-about-tagline-corner-tl"></div>
+          <div class="valgara-about-tagline-corner valgara-about-tagline-corner-tr"></div>
+          <div class="valgara-about-tagline-corner valgara-about-tagline-corner-bl"></div>
+          <div class="valgara-about-tagline-corner valgara-about-tagline-corner-br"></div>
+          
+          <!-- Floating Stars -->
+          <div class="valgara-about-tagline-star valgara-about-tagline-star-1" style="color: {{ section.settings.star_color | default: 'rgba(184, 134, 11, 0.3)' }};">✦</div>
+          <div class="valgara-about-tagline-star valgara-about-tagline-star-2" style="color: {{ section.settings.star_color | default: 'rgba(184, 134, 11, 0.3)' }};">✧</div>
+          <div class="valgara-about-tagline-star valgara-about-tagline-star-3" style="color: {{ section.settings.star_color | default: 'rgba(184, 134, 11, 0.3)' }};">✦</div>
+          <div class="valgara-about-tagline-star valgara-about-tagline-star-4" style="color: {{ section.settings.star_color | default: 'rgba(184, 134, 11, 0.3)' }};">✧</div>
+          
+          <div class="valgara-about-tagline-content">
+            <div class="valgara-about-tagline-header">
+              <div class="valgara-about-decorative-line"></div>
+              <div class="valgara-about-tagline-star-main" style="font-size: {{ section.settings.tagline_star_size | default: 40 }}px; color: {{ section.settings.tagline_star_color | default: '#B8860B' }};">✦</div>
+              <div class="valgara-about-decorative-line"></div>
+            </div>
+            
+            <h3 class="valgara-about-tagline-title" style="font-size: {{ section.settings.tagline_title_size | default: 40 }}px; color: {{ section.settings.tagline_title_color | default: '#B8860B' }};">
+              NOT MADE TO BLEND IN
+            </h3>
+            
+            <div class="valgara-about-tagline-body">
+              <p class="valgara-about-tagline-subtitle" style="font-size: {{ section.settings.tagline_subtitle_size | default: 18 }}px; color: {{ section.settings.tagline_subtitle_color | default: '#8B8B8B' }};">
+                {{ section.settings.tagline_subtitle | default: "For visionaries who don't follow trends—they set them." }}
+              </p>
+              
+              <div class="valgara-about-tagline-dots">
+                <span class="valgara-about-tagline-dot" style="background-color: {{ section.settings.dot_color | default: '#B8860B' }};"></span>
+                <span class="valgara-about-tagline-dot valgara-about-tagline-dot-small" style="background-color: {{ section.settings.dot_color_alt | default: '#B87333' }};"></span>
+                <span class="valgara-about-tagline-dot" style="background-color: {{ section.settings.dot_color | default: '#B8860B' }};"></span>
+                <span class="valgara-about-tagline-dot valgara-about-tagline-dot-small" style="background-color: {{ section.settings.dot_color_alt | default: '#B87333' }};"></span>
+                <span class="valgara-about-tagline-dot" style="background-color: {{ section.settings.dot_color | default: '#B8860B' }};"></span>
+              </div>
+              
+              <p class="valgara-about-tagline-tags" style="font-size: {{ section.settings.tagline_tags_size | default: 14 }}px; color: {{ section.settings.tagline_tags_color | default: 'rgba(184, 134, 11, 0.8)' }};">
+                {{ section.settings.tagline_tags | default: "BOLD • ELEGANT • FEARLESS" }}
+              </p>
+            </div>
+            
+            <div class="valgara-about-tagline-footer">
+              <div class="valgara-about-decorative-line"></div>
+              <div class="valgara-about-tagline-star-footer" style="font-size: {{ section.settings.tagline_star_footer_size | default: 24 }}px; color: {{ section.settings.tagline_star_footer_color | default: '#B87333' }};">✧</div>
+              <div class="valgara-about-decorative-line"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Valgara About",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout Settings"
+    },
+    {
+      "type": "range",
+      "id": "side_margin_mobile",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (mobile)",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "side_margin_desktop",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Side margins (desktop)",
+      "default": 48
+    },
+    {
+      "type": "header",
+      "content": "Background Settings"
+    },
+    {
+      "type": "color",
+      "id": "background_color_start",
+      "label": "Background color (start)",
+      "default": "#0F2A1A"
+    },
+    {
+      "type": "color",
+      "id": "background_color_end",
+      "label": "Background color (end)",
+      "default": "#0A0A0A"
+    },
+    {
+      "type": "header",
+      "content": "Title Settings"
+    },
+    {
+      "type": "range",
+      "id": "title_size",
+      "min": 32,
+      "max": 72,
+      "step": 2,
+      "unit": "px",
+      "label": "Title size",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "header",
+      "content": "Brand Story Settings"
+    },
+    {
+      "type": "textarea",
+      "id": "brand_story",
+      "label": "Brand story text",
+      "default": "In a world where identity is both armor and art, Valgara emerges as a symbol of bold elegance and fearless creativity. Born at the intersection of ancient soul and modern edge, Valgara is more than a brand—it's a movement that dares to redefine the extraordinary."
+    },
+    {
+      "type": "range",
+      "id": "quote_size",
+      "min": 32,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "label": "Quote mark size",
+      "default": 48
+    },
+    {
+      "type": "color",
+      "id": "quote_color",
+      "label": "Quote mark color",
+      "default": "rgba(184, 134, 11, 0.2)"
+    },
+    {
+      "type": "range",
+      "id": "story_text_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Story text size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "story_text_color",
+      "label": "Story text color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "story_bg_color",
+      "label": "Story box background color",
+      "default": "rgba(26, 26, 26, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "story_border_color",
+      "label": "Story box border color",
+      "default": "rgba(184, 134, 11, 0.1)"
+    },
+    {
+      "type": "header",
+      "content": "Value Cards Settings"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_start",
+      "label": "Card background (start)",
+      "default": "rgba(26, 26, 26, 0.8)"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_end",
+      "label": "Card background (end)",
+      "default": "rgba(42, 42, 42, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "card_border_color",
+      "label": "Card border color",
+      "default": "rgba(184, 134, 11, 0.2)"
+    },
+    {
+      "type": "range",
+      "id": "value_title_size",
+      "min": 16,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Value title size",
+      "default": 20
+    },
+    {
+      "type": "color",
+      "id": "value_title_color",
+      "label": "Value title color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "value_desc_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Value description size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "value_desc_color",
+      "label": "Value description color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "color",
+      "id": "icon_placeholder_color",
+      "label": "Icon placeholder color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "header",
+      "content": "Tagline Banner Settings"
+    },
+    {
+      "type": "color",
+      "id": "tagline_bg_start",
+      "label": "Tagline background (start)",
+      "default": "rgba(26, 26, 26, 0.8)"
+    },
+    {
+      "type": "color",
+      "id": "tagline_bg_mid",
+      "label": "Tagline background (middle)",
+      "default": "rgba(10, 10, 10, 0.6)"
+    },
+    {
+      "type": "color",
+      "id": "tagline_bg_end",
+      "label": "Tagline background (end)",
+      "default": "rgba(26, 26, 26, 0.8)"
+    },
+    {
+      "type": "color",
+      "id": "tagline_border_color",
+      "label": "Tagline border color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "tagline_title_size",
+      "min": 28,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "label": "Tagline title size",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "tagline_title_color",
+      "label": "Tagline title color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "tagline_subtitle_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Tagline subtitle size",
+      "default": 18
+    },
+    {
+      "type": "color",
+      "id": "tagline_subtitle_color",
+      "label": "Tagline subtitle color",
+      "default": "#8B8B8B"
+    },
+    {
+      "type": "text",
+      "id": "tagline_subtitle",
+      "label": "Tagline subtitle text",
+      "default": "For visionaries who don't follow trends—they set them."
+    },
+    {
+      "type": "range",
+      "id": "tagline_tags_size",
+      "min": 12,
+      "max": 20,
+      "step": 1,
+      "unit": "px",
+      "label": "Tagline tags size",
+      "default": 14
+    },
+    {
+      "type": "color",
+      "id": "tagline_tags_color",
+      "label": "Tagline tags color",
+      "default": "rgba(184, 134, 11, 0.8)"
+    },
+    {
+      "type": "text",
+      "id": "tagline_tags",
+      "label": "Tagline tags text",
+      "default": "BOLD • ELEGANT • FEARLESS"
+    },
+    {
+      "type": "range",
+      "id": "tagline_star_size",
+      "min": 24,
+      "max": 56,
+      "step": 2,
+      "unit": "px",
+      "label": "Tagline star size",
+      "default": 40
+    },
+    {
+      "type": "color",
+      "id": "tagline_star_color",
+      "label": "Tagline star color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "range",
+      "id": "tagline_star_footer_size",
+      "min": 16,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "label": "Tagline footer star size",
+      "default": 24
+    },
+    {
+      "type": "color",
+      "id": "tagline_star_footer_color",
+      "label": "Tagline footer star color",
+      "default": "#B87333"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Floating stars color",
+      "default": "rgba(184, 134, 11, 0.3)"
+    },
+    {
+      "type": "color",
+      "id": "dot_color",
+      "label": "Dot color",
+      "default": "#B8860B"
+    },
+    {
+      "type": "color",
+      "id": "dot_color_alt",
+      "label": "Dot color (alternate)",
+      "default": "#B87333"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "value",
+      "name": "Value Card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Value Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Value description text here."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Valgara About",
+      "blocks": [
+        {
+          "type": "value",
+          "settings": {
+            "title": "Visionary Direction",
+            "description": "Leading the way with innovative designs that challenge conventional fashion."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Bold Elegance",
+            "description": "Combining sophistication with fearless creativity in every piece."
+          }
+        },
+        {
+          "type": "value",
+          "settings": {
+            "title": "Fearless Creativity",
+            "description": "Pushing boundaries and redefining what fashion can be."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
+

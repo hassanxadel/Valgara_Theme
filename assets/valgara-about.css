@@ -1,0 +1,469 @@
+/* Valgara About Page Styles - Converted from React AboutSection Component */
+
+.valgara-about-section {
+  padding-top: 3rem;
+  padding-bottom: 4rem;
+  padding-left: var(--mobile-margin, 16px);
+  padding-right: var(--mobile-margin, 16px);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-section {
+    padding-top: 4rem;
+    padding-bottom: 5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-about-section {
+    padding-top: 5rem;
+    padding-bottom: 6rem;
+    padding-left: var(--desktop-margin, 48px);
+    padding-right: var(--desktop-margin, 48px);
+  }
+}
+
+.valgara-about-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* Section Header */
+.valgara-about-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-header {
+    margin-bottom: 4rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-about-header {
+    margin-bottom: 5rem;
+  }
+}
+
+.valgara-about-decorative-line {
+  width: 96px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, #B8860B 50%, transparent 100%);
+  margin: 0 auto 1.5rem;
+}
+
+.valgara-about-title {
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0;
+  background: linear-gradient(90deg, #B8860B 0%, #FFD700 50%, #B8860B 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Main Content */
+.valgara-about-content {
+  max-width: 1024px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-content {
+    gap: 4rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-about-content {
+    gap: 5rem;
+  }
+}
+
+/* Brand Story */
+.valgara-about-story {
+  text-align: center;
+  position: relative;
+  padding: 0 1rem;
+}
+
+.valgara-about-quote {
+  position: absolute;
+  font-family: serif;
+  font-weight: 400;
+  z-index: 1;
+}
+
+.valgara-about-quote-left {
+  top: -1rem;
+  left: 0;
+}
+
+.valgara-about-quote-right {
+  bottom: -1rem;
+  right: 0;
+}
+
+.valgara-about-story-box {
+  position: relative;
+  z-index: 10;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid;
+  backdrop-filter: blur(10px);
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-story-box {
+    padding: 2rem;
+  }
+}
+
+.valgara-about-story-text {
+  line-height: 1.75;
+  font-weight: 300;
+  margin: 0;
+}
+
+/* Brand Values */
+.valgara-about-values {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-values {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-about-values {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+}
+
+.valgara-about-value-card {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid;
+  transition: all 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-value-card {
+    padding: 2rem;
+    gap: 1.5rem;
+  }
+}
+
+.valgara-about-value-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 20px rgba(184, 134, 11, 0.2);
+}
+
+.valgara-about-value-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.valgara-about-value-icon img {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  transition: transform 0.7s ease-out, opacity 0.3s ease;
+  opacity: 0.8;
+}
+
+.valgara-about-value-card:hover .valgara-about-value-icon img {
+  transform: scale(1.1);
+  opacity: 1;
+}
+
+.valgara-about-value-icon-placeholder {
+  border-radius: 50%;
+}
+
+.valgara-about-value-title {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+
+.valgara-about-value-card:hover .valgara-about-value-title {
+  color: #B87333;
+}
+
+.valgara-about-value-description {
+  line-height: 1.75;
+  margin: 0;
+  padding: 0 0.5rem;
+  transition: color 0.3s ease;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-value-description {
+    padding: 0;
+  }
+}
+
+.valgara-about-value-card:hover .valgara-about-value-description {
+  color: #FFFFFF;
+}
+
+/* Tagline Banner */
+.valgara-about-tagline {
+  position: relative;
+  padding: 0 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-tagline {
+    padding: 0;
+  }
+}
+
+.valgara-about-tagline-banner {
+  position: relative;
+  padding: 3rem 2rem;
+  border-radius: 1rem;
+  border: 2px solid;
+  overflow: hidden;
+  animation: pulse-glow 3s ease-in-out infinite;
+  backdrop-filter: blur(10px);
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-tagline-banner {
+    padding: 4rem 3rem;
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .valgara-about-tagline-banner {
+    padding: 5rem 4rem;
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(184, 134, 11, 0.3), inset 0 0 20px rgba(184, 134, 11, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(184, 134, 11, 0.6), inset 0 0 30px rgba(184, 134, 11, 0.2);
+  }
+}
+
+/* Corner Decorations */
+.valgara-about-tagline-corner {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border: 2px solid #B8860B;
+  z-index: 10;
+}
+
+.valgara-about-tagline-corner-tl {
+  top: 1rem;
+  left: 1rem;
+  border-right: none;
+  border-bottom: none;
+}
+
+.valgara-about-tagline-corner-tr {
+  top: 1rem;
+  right: 1rem;
+  border-left: none;
+  border-bottom: none;
+}
+
+.valgara-about-tagline-corner-bl {
+  bottom: 1rem;
+  left: 1rem;
+  border-right: none;
+  border-top: none;
+}
+
+.valgara-about-tagline-corner-br {
+  bottom: 1rem;
+  right: 1rem;
+  border-left: none;
+  border-top: none;
+}
+
+/* Floating Stars */
+.valgara-about-tagline-star {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: float 6s ease-in-out infinite;
+  z-index: 5;
+}
+
+.valgara-about-tagline-star-1 {
+  top: 2rem;
+  left: 25%;
+  animation-delay: 0s;
+}
+
+.valgara-about-tagline-star-2 {
+  top: 3rem;
+  right: 25%;
+  animation-delay: 1s;
+}
+
+.valgara-about-tagline-star-3 {
+  bottom: 2rem;
+  left: 33%;
+  animation-delay: 2s;
+}
+
+.valgara-about-tagline-star-4 {
+  bottom: 3rem;
+  right: 33%;
+  animation-delay: 1.5s;
+}
+
+/* Tagline Content */
+.valgara-about-tagline-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-tagline-content {
+    gap: 2rem;
+  }
+}
+
+.valgara-about-tagline-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.valgara-about-tagline-star-main {
+  flex-shrink: 0;
+}
+
+.valgara-about-tagline-title {
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  margin: 0;
+  background: linear-gradient(90deg, #B8860B 0%, #FFD700 50%, #B8860B 100%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+.valgara-about-tagline-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+@media screen and (min-width: 640px) {
+  .valgara-about-tagline-body {
+    gap: 1.5rem;
+  }
+}
+
+.valgara-about-tagline-subtitle {
+  line-height: 1.75;
+  margin: 0;
+  max-width: 32rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.valgara-about-tagline-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.valgara-about-tagline-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+}
+
+.valgara-about-tagline-dot-small {
+  width: 4px;
+  height: 4px;
+}
+
+.valgara-about-tagline-tags {
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.valgara-about-tagline-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.valgara-about-tagline-star-footer {
+  flex-shrink: 0;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 639px) {
+  .valgara-about-title {
+    font-size: 2rem !important;
+  }
+  
+  .valgara-about-tagline-title {
+    font-size: 1.75rem !important;
+  }
+  
+  .valgara-about-tagline-banner {
+    padding: 2rem 1.5rem;
+  }
+}
+

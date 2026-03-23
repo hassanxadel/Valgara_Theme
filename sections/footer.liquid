@@ -1,0 +1,304 @@
+{% comment %}
+  Valgara Footer Section - Converted from React Footer Component
+  Features:
+  - Brand column with logo and description
+  - Navigation links
+  - Copyright and social links
+  - Decorative star watermark
+  - Responsive design
+{% endcomment %}
+
+<link rel="stylesheet" href="{{ 'valgara-footer.css' | asset_url }}" media="print" onload="this.media='all'">
+
+<footer class="valgara-footer">
+  <div class="valgara-footer-container">
+    <div class="valgara-footer-grid">
+      <!-- Brand Column -->
+      <div class="valgara-footer-brand">
+        <a href="{{ routes.root_url }}" class="valgara-footer-logo-link">
+          {%- if settings.logo != blank -%}
+            {%- assign logo_alt = settings.logo.alt | default: shop.name | escape -%}
+            {%- assign logo_size = section.settings.logo_size | default: 48 -%}
+            {%- assign logo_image = settings.logo | image_url: width: logo_size -%}
+            <img src="{{ logo_image }}" alt="{{ logo_alt }}" class="valgara-footer-logo-img" width="{{ logo_size }}" height="{{ logo_size }}" style="width: {{ logo_size }}px; height: {{ logo_size }}px;" loading="lazy">
+          {%- else -%}
+            {%- assign logo_size = section.settings.logo_size | default: 48 -%}
+            <img src="{{ 'logo.png' | asset_url }}" alt="{{ shop.name }}" class="valgara-footer-logo-img" width="{{ logo_size }}" height="{{ logo_size }}" style="width: {{ logo_size }}px; height: {{ logo_size }}px;" loading="lazy">
+          {%- endif -%}
+          {%- if section.settings.show_logo_text -%}
+            <span class="valgara-footer-logo-text" style="font-size: {{ section.settings.logo_text_size | default: 20 }}px;">
+              VALGARA
+            </span>
+          {%- endif -%}
+        </a>
+        <p class="valgara-footer-description" style="font-size: {{ section.settings.description_size | default: 14 }}px;">
+          {{ section.settings.description | default: 'Crafted for those who lead with instinct and speak through style. Valgara exists to inspire a new era of visionaries.' }}
+        </p>
+        <div class="valgara-footer-tagline" style="font-size: {{ section.settings.tagline_size | default: 14 }}px;">
+          <span class="valgara-footer-tagline-star" style="font-size: {{ section.settings.tagline_star_size | default: 18 }}px;">✦</span>
+          {{ section.settings.tagline | default: 'NOT MADE TO BLEND IN' }}
+        </div>
+      </div>
+
+      <!-- Navigation Column -->
+      <div class="valgara-footer-navigation">
+        <h3 class="valgara-footer-nav-title" style="font-size: {{ section.settings.nav_title_size | default: 14 }}px;">
+          {{ section.settings.nav_title | default: 'NAVIGATION' }}
+        </h3>
+        <ul class="valgara-footer-nav-list">
+          {%- assign footer_menu = section.settings.footer_menu | default: linklists.footer -%}
+          {%- if footer_menu != blank and footer_menu.links.size > 0 -%}
+            {%- for link in footer_menu.links -%}
+              <li>
+                <a 
+                  href="{{ link.url }}" 
+                  class="valgara-footer-nav-link"
+                  style="font-size: {{ section.settings.nav_link_size | default: 14 }}px;"
+                  {% if link.active %}aria-current="page"{% endif %}
+                >
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <!-- Default navigation links -->
+            <li>
+              <a href="{{ routes.root_url }}" class="valgara-footer-nav-link" style="font-size: {{ section.settings.nav_link_size | default: 14 }}px;">Home</a>
+            </li>
+            <li>
+              <a href="{{ routes.collections_url }}" class="valgara-footer-nav-link" style="font-size: {{ section.settings.nav_link_size | default: 14 }}px;">Shop</a>
+            </li>
+            <li>
+              <a href="{{ pages['about'].url | default: routes.root_url }}" class="valgara-footer-nav-link" style="font-size: {{ section.settings.nav_link_size | default: 14 }}px;">About</a>
+            </li>
+            <li>
+              <a href="{{ pages['contact'].url | default: routes.root_url }}#contact" class="valgara-footer-nav-link" style="font-size: {{ section.settings.nav_link_size | default: 14 }}px;">Contact</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="valgara-footer-bottom">
+      <p class="valgara-footer-copyright" style="font-size: {{ section.settings.copyright_size | default: 12 }}px;">
+        © {{ section.settings.copyright_year | default: 2025 }} {{ section.settings.copyright_text | default: shop.name }}. {{ section.settings.copyright_suffix | default: 'All rights reserved.' }}
+      </p>
+      
+      <!-- Social Links -->
+      <div class="valgara-footer-social">
+        {%- if section.settings.instagram_url != blank -%}
+          <a href="{{ section.settings.instagram_url }}" class="valgara-footer-social-link" style="font-size: {{ section.settings.social_link_size | default: 12 }}px;" target="_blank" rel="noopener">
+            Instagram
+          </a>
+        {%- endif -%}
+        {%- if section.settings.tiktok_url != blank -%}
+          <a href="{{ section.settings.tiktok_url }}" class="valgara-footer-social-link" style="font-size: {{ section.settings.social_link_size | default: 12 }}px;" target="_blank" rel="noopener">
+            TikTok
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <!-- Decorative Star Watermark -->
+    <div class="valgara-footer-watermark" style="font-size: {{ section.settings.watermark_size | default: 48 }}px;">
+      ✦
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Valgara Footer",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand Settings"
+    },
+    {
+      "type": "range",
+      "id": "logo_size",
+      "min": 24,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "label": "Logo image size",
+      "default": 48
+    },
+    {
+      "type": "checkbox",
+      "id": "show_logo_text",
+      "label": "Show logo text",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "logo_text_size",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "unit": "px",
+      "label": "Logo text size",
+      "default": 20
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Brand description",
+      "default": "Crafted for those who lead with instinct and speak through style. Valgara exists to inspire a new era of visionaries."
+    },
+    {
+      "type": "text",
+      "id": "tagline",
+      "label": "Tagline",
+      "default": "NOT MADE TO BLEND IN"
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "Footer menu",
+      "default": "footer",
+      "info": "Select a menu for footer navigation"
+    },
+    {
+      "type": "text",
+      "id": "nav_title",
+      "label": "Navigation title",
+      "default": "NAVIGATION"
+    },
+    {
+      "type": "header",
+      "content": "Copyright"
+    },
+    {
+      "type": "number",
+      "id": "copyright_year",
+      "label": "Copyright year",
+      "default": 2025,
+      "info": "The year to display in the copyright notice"
+    },
+    {
+      "type": "text",
+      "id": "copyright_text",
+      "label": "Copyright text",
+      "default": "Valgara",
+      "info": "Leave empty to use shop name"
+    },
+    {
+      "type": "text",
+      "id": "copyright_suffix",
+      "label": "Copyright suffix",
+      "default": "All rights reserved."
+    },
+    {
+      "type": "header",
+      "content": "Social Links"
+    },
+    {
+      "type": "url",
+      "id": "instagram_url",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "tiktok_url",
+      "label": "TikTok URL"
+    },
+    {
+      "type": "header",
+      "content": "Font Sizes"
+    },
+    {
+      "type": "range",
+      "id": "description_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Description size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "tagline_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Tagline size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "tagline_star_size",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "label": "Tagline star size",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "nav_title_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Navigation title size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "nav_link_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Navigation link size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "copyright_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Copyright text size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "social_link_size",
+      "min": 10,
+      "max": 16,
+      "step": 1,
+      "unit": "px",
+      "label": "Social link size",
+      "default": 12
+    },
+    {
+      "type": "range",
+      "id": "watermark_size",
+      "min": 32,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "label": "Watermark star size",
+      "default": 48
+    }
+  ],
+  "presets": [
+    {
+      "name": "Valgara Footer"
+    }
+  ]
+}
+{% endschema %}
